@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Affichée par /api/sante pour vérifier qu’un nouveau déploiement est en ligne.
+  env: { DATE_CONSTRUCTION: new Date().toISOString() },
   cacheComponents: true,
   partialPrefetching: true,
   images: {
