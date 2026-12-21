@@ -57,6 +57,7 @@ export async function POST(req: Request) {
   );
 
   let enregistree = false;
+  let codeErreur = "";
   let emailEnvoye = false;
 
   // 1. Enregistrement dans l'espace admin
@@ -87,6 +88,7 @@ export async function POST(req: Request) {
       enregistree = true;
     } catch (err) {
       console.error("Enregistrement de la demande impossible", err);
+      codeErreur = String((err as { code?: string }).code ?? "");
     }
   }
 
@@ -108,7 +110,7 @@ export async function POST(req: Request) {
   }
 
   if (!enregistree && !emailEnvoye) {
-    return Response.json({ message: "L'envoi n'a pas abouti." }, { status: 502 });
+    return Response.json({ message: `L'envoi n'a pas abouti${codeErreur ? ` (code ${codeErreur})` : ""}.` }, { status: 502 });
   }
 
   await notifierAdmins("Nouvelle demande de gâteau", `${d.nom} · ${dateFr(d.date)} · ${d.parts ?? "?"} parts`).catch(console.error);

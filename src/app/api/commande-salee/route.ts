@@ -74,6 +74,7 @@ export async function POST(req: Request) {
     `</div>`;
 
   let enregistree = false;
+  let codeErreur = "";
   let emailEnvoye = false;
 
   if (baseConfiguree()) {
@@ -111,7 +112,7 @@ export async function POST(req: Request) {
   }
 
   if (!enregistree && !emailEnvoye) {
-    return Response.json({ message: "L'envoi n'a pas abouti." }, { status: 502 });
+    return Response.json({ message: `L'envoi n'a pas abouti${codeErreur ? ` (code ${codeErreur})` : ""}.` }, { status: 502 });
   }
 
   await notifierAdmins("Nouvelle commande salée", `${infos.nom} · ${dateFr(infos.date)} · ${pieces} pièces`).catch(console.error);
