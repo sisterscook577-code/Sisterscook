@@ -59,8 +59,8 @@ export function Galerie({ categories, photos }: { categories: string[]; photos: 
               <Image
                 src={p.image}
                 alt={p.legende || p.categorie}
-                width={800}
-                height={1000}
+                width={1080}
+                height={1920}
                 sizes="(min-width: 768px) 33vw, 50vw"
                 className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
               />

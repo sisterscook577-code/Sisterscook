@@ -8,6 +8,7 @@ import { compresserPhoto } from "@/lib/photos";
 import { boutonContour, boutonPlein } from "@/components/ui";
 import { MESSAGE_DELAI } from "@/lib/dates";
 import { useDateMinimum } from "@/lib/useDateMinimum";
+import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "./champs";
 import { ETAPES, MAX_PHOTOS, VIDE, resume, valider, type DemandeGateau, type Erreurs } from "@/lib/demandeGateau";
 
@@ -16,6 +17,12 @@ const CLE_BROUILLON = "sistercook-brouillon-gateau";
 export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   const params = useSearchParams();
   const dateMin = useDateMinimum();
+  const bloquees = useDatesBloquees();
+  const validerEtape = (i: number, x: DemandeGateau): Erreurs => {
+    const e = valider(i, x);
+    if (i === 4 && !e.date && bloquees.includes(x.date)) e.date = messageDateComplete(x.date);
+    return e;
+  };
   const [etape, setEtape] = useState(0);
   const [d, setD] = useState<DemandeGateau>(() => {
     const t = params.get("type");
@@ -63,12 +70,12 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   }
 
   function verifierChamp(cle: keyof DemandeGateau) {
-    const e = valider(etape, d);
+    const e = validerEtape(etape, d);
     setErreurs((x) => ({ ...x, [cle]: e[cle] }));
   }
 
   function suivant() {
-    const e = valider(etape, d);
+    const e = validerEtape(etape, d);
     setErreurs(e);
     if (Object.values(e).some(Boolean)) {
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ block: "center" }));
@@ -105,7 +112,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   async function envoyer(ev: FormEvent) {
     ev.preventDefault();
     for (let i = 0; i < ETAPES.length - 1; i++) {
-      const e = valider(i, d);
+      const e = validerEtape(i, d);
       if (Object.values(e).some(Boolean)) {
         setErreurs(e);
         setEtape(i);

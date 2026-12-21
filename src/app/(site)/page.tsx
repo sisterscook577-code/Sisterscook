@@ -59,9 +59,9 @@ export default function Accueil() {
               priority
               className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-            <div className="absolute inset-x-4 bottom-4 rounded-3xl bg-ivoire/88 px-6 py-6 text-center backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:py-8">
+            <div className="absolute inset-x-4 bottom-4 flex min-h-44 flex-col items-center justify-center rounded-3xl bg-ivoire/88 px-6 py-6 text-center backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:min-h-52 sm:py-8">
               <h2 className="font-serif text-4xl font-medium uppercase tracking-[0.2em] text-taupe sm:text-5xl">{u.titre}</h2>
-              <p className="mx-auto mt-2 max-w-xs text-sm text-doux sm:text-base">{u.texte}</p>
+              <p className="mx-auto mt-2 max-w-xs text-sm text-doux sm:min-h-[3em] sm:text-base">{u.texte}</p>
               <span className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-or-fonce">
                 {u.action}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>

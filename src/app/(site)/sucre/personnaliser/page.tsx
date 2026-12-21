@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { FormulaireGateau } from "@/components/formulaire/FormulaireGateau";
 import { Etiquette } from "@/components/ui";
-import { envoiConfigure } from "@/lib/envoi";
+import { receptionActive } from "@/lib/reception";
 
 export const metadata: Metadata = {
   title: "Personnaliser mon gâteau",
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function PagePersonnaliser() {
-  const envoiActif = envoiConfigure();
+  const envoiActif = receptionActive();
   return (
     <div className="px-4 pt-10 sm:px-6 sm:pt-14">
       <div className="mx-auto max-w-2xl text-center">

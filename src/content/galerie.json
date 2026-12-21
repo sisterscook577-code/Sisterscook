@@ -1,4 +1,77 @@
 {
-  "categories": ["Gâteaux", "Cake design", "Bento cakes", "Number cakes", "Salé", "Buffets et événements"],
-  "photos": []
+  "categories": [
+    "Gâteaux",
+    "Cake design",
+    "Bento cakes",
+    "Number cakes",
+    "Salé",
+    "Buffets et événements"
+  ],
+  "photos": [
+    {
+      "image": "/images/photos/layer-cake-rose.jpg",
+      "categorie": "Gâteaux",
+      "legende": "Layer cake rose et couronne dorée"
+    },
+    {
+      "image": "/images/photos/cake-design-mario.jpg",
+      "categorie": "Cake design",
+      "legende": "Cake design Super Mario"
+    },
+    {
+      "image": "/images/photos/number-cakes-trio.jpg",
+      "categorie": "Number cakes",
+      "legende": "Trio de number cakes"
+    },
+    {
+      "image": "/images/photos/buffet-sale.jpg",
+      "categorie": "Salé",
+      "legende": "Buffet salé"
+    },
+    {
+      "image": "/images/photos/layer-cake-jaune.jpg",
+      "categorie": "Gâteaux",
+      "legende": "Layer cake jaune « Birthday Princess »"
+    },
+    {
+      "image": "/images/photos/buffet-sucre.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Table sucrée"
+    },
+    {
+      "image": "/images/photos/gateau-34-40.jpg",
+      "categorie": "Gâteaux",
+      "legende": "Gâteau d'anniversaire 34 & 40 ans"
+    },
+    {
+      "image": "/images/photos/box-sale.jpg",
+      "categorie": "Salé",
+      "legende": "Box salée : mini burgers, samoussas, croissants"
+    },
+    {
+      "image": "/images/photos/pavlovas-fruits.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Pavlovas aux fruits rouges"
+    },
+    {
+      "image": "/images/photos/plateau-fruits.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Plateau de fruits frais"
+    },
+    {
+      "image": "/images/photos/mignardises-chocolat.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Mignardises au chocolat blanc"
+    },
+    {
+      "image": "/images/photos/buffet-evenement.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Buffet d'événement"
+    },
+    {
+      "image": "/images/photos/roules-chocolat.jpg",
+      "categorie": "Buffets et événements",
+      "legende": "Roulés au chocolat"
+    }
+  ]
 }
