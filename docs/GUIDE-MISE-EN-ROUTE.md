@@ -119,7 +119,7 @@ Puis **Deploys** → **Trigger deploy** (chez Vercel : **Deployments** → trois
 
 - **Commandes** : la liste des commandes à venir, avec le nombre de jours avant l'événement.
 - **Fiche d'une commande** : détails, photos d'inspiration, appeler ou écrire au client, statut, note interne.
-- **Devis** (gâteaux) : pré-rempli avec la grille de prix ; les lignes sans tarif restent vides. On corrige, on enregistre le brouillon, puis **« Valider et envoyer »** (une confirmation est demandée). Rien n'est envoyé au client avant.
+- **Devis** (gâteaux) : pré-rempli avec la grille de prix ; les lignes sans tarif restent vides. On corrige, on enregistre le brouillon, puis **« Valider le devis »** (une confirmation est demandée). Le client le voit alors dans « Mon compte », et le reçoit aussi par e-mail si l'envoi aux clients est configuré. Il ne voit rien avant. Tant que la commande n'est pas confirmée, il peut annuler sa demande.
 - **Calendrier** : les commandes par jour ; toucher un jour pour le **bloquer** (il ne pourra plus être choisi sur le site).
 - Aucun paiement en ligne : l'acompte de 50 % est réglé directement avec la propriétaire.
 

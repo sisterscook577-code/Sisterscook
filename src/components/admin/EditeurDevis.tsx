@@ -15,14 +15,13 @@ type Devis = {
   nouveau?: boolean;
 };
 
-export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onEnvoye: () => void }) {
+export function EditeurDevis({ commandeId, annulee, onEnvoye }: { commandeId: string; annulee: boolean; onEnvoye: () => void }) {
   const [devis, setDevis] = useState<Devis | null>(null);
   const [options, setOptions] = useState<PrixOption[]>([]);
   const [modifie, setModifie] = useState(false);
   const [etat, setEtat] = useState<"" | "sauvegarde" | "envoi">("");
   const [message, setMessage] = useState("");
   const [confirmer, setConfirmer] = useState(false);
-  const [emailClientActif, setEmailClientActif] = useState<boolean | null>(null);
 
   useEffect(() => {
     apiAdmin<{ devis: Devis; options: PrixOption[] }>(`/api/admin/commandes/${commandeId}/devis`).then((j) => {
@@ -30,7 +29,6 @@ export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onE
       setOptions(j.options);
       setModifie(Boolean(j.devis.nouveau));
     });
-    apiAdmin<{ emailClient: boolean }>("/api/admin/statut").then((s) => setEmailClientActif(s.emailClient));
   }, [commandeId]);
 
   if (!devis) return <div className="h-40 animate-pulse rounded-2xl bg-creme" />;
@@ -43,7 +41,7 @@ export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onE
     setModifie(true);
   };
 
-  async function sauvegarder() {
+  async function sauvegarder(): Promise<boolean> {
     setEtat("sauvegarde");
     setMessage("");
     try {
@@ -53,23 +51,27 @@ export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onE
       });
       setDevis(j.devis);
       setModifie(false);
-      setMessage("Brouillon enregistré. Rien n'a été envoyé au client.");
+      setMessage("Brouillon enregistré. Le client ne le voit pas encore.");
+      setEtat("");
+      return true;
     } catch (e) {
       setMessage((e as Error).message);
+      setEtat("");
+      return false;
     }
-    setEtat("");
   }
 
   async function envoyer() {
+    if (modifie && !(await sauvegarder())) return;
     setEtat("envoi");
     setMessage("");
     try {
-      if (modifie) await sauvegarder();
-      const j = await apiAdmin<{ envoye_le: string }>(`/api/admin/commandes/${commandeId}/devis/envoyer`, { method: "POST" });
+      const j = await apiAdmin<{ envoye_le: string; emailEnvoye: boolean; compteClient: boolean }>(`/api/admin/commandes/${commandeId}/devis/envoyer`, { method: "POST" });
       setDevis((d) => (d ? { ...d, statut: "envoye", envoye_le: j.envoye_le } : d));
       setConfirmer(false);
       onEnvoye();
-      setMessage("Devis envoyé au client ✓");
+      const vu = [j.compteClient && "visible dans son compte", j.emailEnvoye && "envoyé par e-mail"].filter(Boolean).join(" et ");
+      setMessage(vu ? `Devis validé ✓ Pour le client : ${vu}.` : "Devis validé ✓ Ce client n'a pas de compte : prévenez-le vous-même.");
     } catch (e) {
       setMessage((e as Error).message);
     }
@@ -83,11 +85,11 @@ export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onE
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="font-serif text-2xl text-encre">Devis</h2>
         <span className="text-xs uppercase tracking-[0.14em] text-doux">
-          {envoye ? `Envoyé le ${new Date(devis.envoye_le!).toLocaleDateString("fr-FR")}` : "Brouillon, non envoyé"}
+          {envoye ? `Validé le ${new Date(devis.envoye_le!).toLocaleDateString("fr-FR")}` : "Brouillon, non validé"}
         </span>
       </div>
       {prixManquant && !envoye && (
-        <p className="mt-2 text-sm text-rose">Certaines lignes n&apos;ont pas de prix dans votre grille : complétez-les avant l&apos;envoi.</p>
+        <p className="mt-2 text-sm text-rose">Certaines lignes n&apos;ont pas de prix dans votre grille : complétez-les avant de valider.</p>
       )}
 
       <div className="mt-4 space-y-3">
@@ -201,36 +203,34 @@ export function EditeurDevis({ commandeId, onEnvoye }: { commandeId: string; onE
 
       {!envoye && (
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
-          <button type="button" onClick={sauvegarder} disabled={!modifie || etat !== ""} className={boutonContour}>
+          <button type="button" onClick={() => sauvegarder()} disabled={!modifie || etat !== ""} className={boutonContour}>
             {etat === "sauvegarde" ? "Enregistrement…" : "Enregistrer le brouillon"}
           </button>
           {!confirmer ? (
             <button
               type="button"
               onClick={() => setConfirmer(true)}
-              disabled={!devisComplet(devis.lignes) || emailClientActif === false || etat !== ""}
+              disabled={!devisComplet(devis.lignes) || annulee || etat !== ""}
               className={boutonPlein}
             >
-              Valider et envoyer
+              Valider le devis
             </button>
           ) : (
             <div className="rounded-2xl border border-taupe bg-white p-3 text-sm">
-              <p>Envoyer ce devis de {formatPrix(total)} au client par e-mail ? Il ne pourra plus être modifié.</p>
+              <p>Valider ce devis de {formatPrix(total)} ? Le client le verra dans son compte et il ne pourra plus être modifié.</p>
               <div className="mt-2 flex gap-2">
                 <button type="button" onClick={() => setConfirmer(false)} className="rounded-full border border-sable px-4 py-2">
-                  Annuler
+                  Retour
                 </button>
                 <button type="button" onClick={envoyer} disabled={etat !== ""} className="rounded-full bg-taupe px-4 py-2 text-ivoire">
-                  {etat === "envoi" ? "Envoi…" : "Oui, envoyer le devis"}
+                  {etat === "envoi" ? "Validation…" : "Oui, valider"}
                 </button>
               </div>
             </div>
           )}
         </div>
       )}
-      {!envoye && emailClientActif === false && (
-        <p className="mt-2 text-right text-xs text-doux">L&apos;envoi aux clients sera possible une fois l&apos;e-mail configuré (voir le guide).</p>
-      )}
+      {!envoye && annulee && <p className="mt-2 text-right text-xs text-doux">Cette demande est annulée.</p>}
     </section>
   );
 }
