@@ -15,8 +15,20 @@
     {
       "id": "number-cake",
       "nom": "Number cakes",
-      "description": "Un chiffre ou une lettre en pâte sablée, garni de crème, de fleurs et de gourmandises.",
+      "description": "Un chiffre en pâte sablée, garni de crème, de fleurs et de gourmandises.",
       "image": "/images/photos/number-cakes-trio.jpg"
+    },
+    {
+      "id": "letter-cake",
+      "nom": "Letter cakes",
+      "description": "Une lettre ou des initiales en pâte sablée, garnies de crème, de fleurs et de gourmandises.",
+      "image": ""
+    },
+    {
+      "id": "piece-montee",
+      "nom": "Pièces montées",
+      "description": "Une création tout en hauteur, pour les mariages, les baptêmes et les grandes fêtes.",
+      "image": ""
     },
     {
       "id": "cake-design",
@@ -49,6 +61,14 @@
     {
       "id": "number-cake",
       "nom": "Number cake"
+    },
+    {
+      "id": "letter-cake",
+      "nom": "Letter cake"
+    },
+    {
+      "id": "piece-montee",
+      "nom": "Pièce montée"
     },
     {
       "id": "cake-design",
