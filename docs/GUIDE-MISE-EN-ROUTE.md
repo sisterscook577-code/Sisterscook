@@ -23,8 +23,8 @@ Les notifications et les e-mails aux clients s'ajoutent plus tard, quand elle ve
 3. Avant « Deploy », ouvrir « Environment variables » et coller :
    `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `ADMIN_EMAIL` (l'adresse e-mail de l'administratrice).
 4. « Deploy ». Noter l'adresse du site donnée par Netlify.
-5. Ouvrir `https://<adresse-du-site>/admin` → « Première fois ? Créer le compte admin » → entrer l'adresse administratrice
-   et choisir un mot de passe. C'est prêt, aucun e-mail n'est envoyé. **À faire dès la mise en ligne** : la première inscription avec cette adresse devient l'admin.
+5. Ouvrir `https://<adresse-du-site>/compte` et créer un compte normal avec l'adresse mise dans `ADMIN_EMAIL`.
+   Le site la reconnaît et ouvre l'espace admin. **À faire dès la mise en ligne**, avant que quelqu'un d'autre utilise cette adresse.
 
 Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyés par e-mail).
 
@@ -94,7 +94,7 @@ Chez Netlify : projet → **Project configuration** → **Environment variables*
 |---|---|---|
 | `SUPABASE_URL` | Project URL de l'étape 1 | oui |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé secrète de l'étape 1 | oui |
-| `ADMIN_EMAIL` | l'adresse de l'administratrice (la seule qui peut créer le compte admin) | oui |
+| `ADMIN_EMAIL` | l'adresse de l'administratrice (reconnue automatiquement ; plusieurs adresses possibles, séparées par des virgules) | oui |
 | `RESEND_API_KEY` | clé de l'étape 2 | pour les e-mails |
 | `COMMANDES_EMAIL` | adresse qui reçoit une copie de chaque commande | pour les e-mails |
 | `EXPEDITEUR_EMAIL` | ex. `SISTERCOOK <commandes@sisterscook.fr>` (domaine vérifié) | pour écrire aux clients |
@@ -106,7 +106,7 @@ Puis **Deploys** → **Trigger deploy** (chez Vercel : **Deployments** → trois
 ## Étape 6 · Installer l'admin sur le téléphone
 
 1. Ouvrir `https://<adresse-du-site>/admin` et se connecter avec l'adresse administratrice et son mot de passe
-   (la première fois : « Créer le compte admin », voir le démarrage express).
+   (la première fois : créer un compte sur `/compte`, voir le démarrage express).
 2. **iPhone** : dans Safari, bouton Partager → « Sur l'écran d'accueil ». **Android** : menu ⋮ → « Installer l'application ».
 3. Ouvrir l'app depuis la nouvelle icône → onglet **Réglages** → « Activer les notifications » → accepter. Une notification de test arrive.
 4. Dans **Réglages**, les 4 lignes doivent indiquer « Actif » (ou « À configurer » pour les e-mails clients si pas encore de domaine).
