@@ -69,15 +69,9 @@ Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyé
 
 ---
 
-## Étape 3 · Les clés secrètes de l'admin et des notifications
+## Étape 3 · Notifications
 
-Sur un ordinateur où le projet est installé, lancer :
-
-```
-npm run cles
-```
-
-Deux lignes s'affichent (`NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`) : les copier telles quelles pour l'étape 5. Elles ne servent qu'aux notifications.
+Rien à configurer : elles s'activent depuis le téléphone (étape 6).
 
 ---
 
@@ -101,9 +95,6 @@ Chez Netlify : projet → **Project configuration** → **Environment variables*
 | `SUPABASE_URL` | Project URL de l'étape 1 | oui |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé secrète de l'étape 1 | oui |
 | `ADMIN_EMAIL` | l'adresse de l'administratrice (la seule qui peut créer le compte admin) | oui |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | ligne générée à l'étape 3 | pour les notifications |
-| `VAPID_PRIVATE_KEY` | ligne générée à l'étape 3 | pour les notifications |
-| `VAPID_CONTACT` | `mailto:` suivi de l'e-mail de la propriétaire | pour les notifications |
 | `RESEND_API_KEY` | clé de l'étape 2 | pour les e-mails |
 | `COMMANDES_EMAIL` | adresse qui reçoit une copie de chaque commande | pour les e-mails |
 | `EXPEDITEUR_EMAIL` | ex. `SISTERCOOK <commandes@sisterscook.fr>` (domaine vérifié) | pour écrire aux clients |
