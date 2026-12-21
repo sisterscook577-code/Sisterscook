@@ -10,6 +10,8 @@ import { MESSAGE_DELAI } from "@/lib/dates";
 import { useDateMinimum } from "@/lib/useDateMinimum";
 import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "./champs";
+import { BlocCompte, doitSeConnecter } from "@/components/compte/BlocCompte";
+import { useCompte } from "@/components/compte/useCompte";
 import { ETAPES, MAX_PHOTOS, VIDE, resume, valider, type DemandeGateau, type Erreurs } from "@/lib/demandeGateau";
 
 const CLE_BROUILLON = "sistercook-brouillon-gateau";
@@ -35,6 +37,10 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   const [copie, setCopie] = useState(false);
   const [mailEnvoye, setMailEnvoye] = useState(false);
   const [chargementPhotos, setChargementPhotos] = useState(false);
+  const compte = useCompte((u) =>
+    setD((x) => ({ ...x, nom: x.nom || u.nom, email: x.email || u.email, telephone: x.telephone || u.telephone })),
+  );
+  const bloqueParCompte = doitSeConnecter(compte);
   const titreRef = useRef<HTMLHeadingElement>(null);
   const premierRendu = useRef(true);
 
@@ -119,7 +125,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
         return;
       }
     }
-    if (!envoiActif) return;
+    if (!envoiActif || bloqueParCompte) return;
     setStatut("envoi");
     try {
       const fd = new FormData();
@@ -128,7 +134,6 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
       const res = await fetch("/api/demande-gateau", { method: "POST", body: fd });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.message || "L'envoi n'a pas abouti.");
-      setMailEnvoye(Boolean(json.remerciement));
       setMailEnvoye(Boolean(json.remerciement));
       setStatut("ok");
       sessionStorage.removeItem(CLE_BROUILLON);
@@ -465,6 +470,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
                 l&apos;acompte.
               </p>
               {!envoiActif && <AvisEnvoiInactif />}
+              {envoiActif && <BlocCompte compte={compte} />}
               {statut === "erreur" && (
                 <p className="rounded-2xl border border-rose/40 bg-poudre/40 px-5 py-4 text-sm text-encre" role="alert">
                   {messageErreur} Vos informations sont conservées : réessayez dans un instant, ou écrivez-nous sur{" "}
@@ -492,7 +498,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
               {etape === ETAPES.length - 2 ? "Voir le récapitulatif" : "Continuer"}
             </button>
           ) : envoiActif ? (
-            <button type="submit" className={boutonPlein} disabled={statut === "envoi"}>
+            <button type="submit" className={boutonPlein} disabled={statut === "envoi" || bloqueParCompte || !compte.pret}>
               {statut === "envoi" ? "Envoi en cours…" : "Envoyer ma demande de devis"}
             </button>
           ) : (

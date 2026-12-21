@@ -7,7 +7,7 @@ import { SALE, formatPrix } from "@/lib/contenu";
 
 export const metadata: Metadata = {
   title: "Traiteur salé",
-  description: "Mini burgers, mini pizzas, wraps, verrines… Composez votre plateau salé en ligne, à partir de 5 pièces par référence.",
+  description: `Mini burgers, mini pizzas, wraps, verrines… Composez votre plateau salé en ligne, à partir de ${SALE.minimumParReference} pièces par référence.`,
 };
 
 export default function PageSale() {

@@ -4,6 +4,7 @@ import { MAX_PHOTOS, resume, valider, VIDE, type DemandeGateau } from "@/lib/dem
 import { envoiConfigure, envoyerEmail, envoyerRemerciement, tableauHtml, type PieceJointe } from "@/lib/envoi";
 import { notifierAdmins } from "@/lib/push";
 import { receptionActive } from "@/lib/reception";
+import { comptesActifs, utilisateurCourant } from "@/lib/session";
 import { BUCKET_PHOTOS, base, baseConfiguree, datesBloquees } from "@/lib/supabase";
 
 const TAILLE_MAX_TOTALE = 4 * 1024 * 1024; // limite d'une requête sur l'hébergeur ≈ 4,5 Mo
@@ -11,6 +12,10 @@ const TAILLE_MAX_TOTALE = 4 * 1024 * 1024; // limite d'une requête sur l'héber
 export async function POST(req: Request) {
   if (!receptionActive()) {
     return Response.json({ message: "L'envoi en ligne n'est pas encore activé." }, { status: 503 });
+  }
+  const client = await utilisateurCourant();
+  if (comptesActifs() && !client) {
+    return Response.json({ message: "Connectez-vous ou créez un compte pour envoyer votre commande." }, { status: 401 });
   }
 
   let form: FormData;
@@ -68,6 +73,7 @@ export async function POST(req: Request) {
       const { error } = await base().from("commandes").insert({
         id,
         type: "sucre",
+        client_id: client?.id ?? null,
         date_evenement: d.date,
         nom: d.nom.trim(),
         email: d.email.trim(),

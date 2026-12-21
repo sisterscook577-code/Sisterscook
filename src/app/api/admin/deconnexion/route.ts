@@ -1,7 +1,6 @@
-import { cookies } from "next/headers";
-import { COOKIE } from "@/lib/auth";
+import { fermerSession } from "@/lib/session";
 
 export async function POST() {
-  (await cookies()).delete(COOKIE);
+  await fermerSession();
   return Response.json({ ok: true });
 }
