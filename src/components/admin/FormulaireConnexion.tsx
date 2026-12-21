@@ -14,24 +14,23 @@ export function FormulaireConnexion() {
   const [email, setEmail] = useState("");
   const [motDePasse, setMotDePasse] = useState("");
   const [erreur, setErreur] = useState("");
-  const [info, setInfo] = useState("");
   const [envoi, setEnvoi] = useState(false);
 
   async function valider(e: FormEvent) {
     e.preventDefault();
     setEnvoi(true);
     setErreur("");
-    setInfo("");
     try {
       if (mode === "creation") {
-        const res = await fetch("/api/admin/creer-compte", {
+        const res = await fetch("/api/compte/inscription", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, motDePasse, admin: true }),
         });
         const j = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(j.message || "Une erreur est survenue.");
-        setInfo(j.message);
+        window.location.assign("/admin");
+        return;
       } else {
         const res = await fetch("/api/compte/connexion", {
           method: "POST",
@@ -57,38 +56,32 @@ export function FormulaireConnexion() {
       <h1 className="font-serif text-3xl text-encre">{mode === "connexion" ? "Espace admin" : "Créer le compte admin"}</h1>
       {mode === "creation" && (
         <p className="text-sm text-doux">
-          Entrez l&apos;adresse e-mail de l&apos;administratrice. Un e-mail lui est envoyé avec un lien pour choisir son mot de passe.
+          Entrez l&apos;adresse e-mail de l&apos;administratrice et choisissez un mot de passe.
         </p>
       )}
       <div className="text-left">
         <label htmlFor="email" className="mb-1.5 block text-sm text-taupe">E-mail</label>
         <input id="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className={`${champBase} border-sable`} />
       </div>
-      {mode === "connexion" && (
-        <div className="text-left">
-          <label htmlFor="mdp" className="mb-1.5 block text-sm text-taupe">Mot de passe</label>
-          <input id="mdp" type="password" autoComplete="current-password" required value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} className={`${champBase} border-sable`} />
-        </div>
-      )}
+      <div className="text-left">
+        <label htmlFor="mdp" className="mb-1.5 block text-sm text-taupe">{mode === "connexion" ? "Mot de passe" : "Nouveau mot de passe"}</label>
+        <input id="mdp" type="password" autoComplete={mode === "connexion" ? "current-password" : "new-password"} required value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)} className={`${champBase} border-sable`} />
+        {mode === "creation" && <span className="mt-1 block text-xs text-doux">8 caractères minimum.</span>}
+      </div>
       {erreur && <p role="alert" className="text-sm text-rose">{erreur}</p>}
-      {info && <p role="status" className="rounded-xl bg-creme px-4 py-3 text-sm text-taupe">{info}</p>}
       <button type="submit" disabled={envoi} className={`${boutonPlein} w-full`}>
-        {envoi ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Recevoir le lien"}
+        {envoi ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Créer le compte"}
       </button>
       <button
         type="button"
         onClick={() => {
           setMode(mode === "connexion" ? "creation" : "connexion");
           setErreur("");
-          setInfo("");
         }}
         className={`${boutonContour} w-full`}
       >
         {mode === "connexion" ? "Première fois ? Créer le compte admin" : "← J'ai déjà un compte"}
       </button>
-      {mode === "connexion" && (
-        <p className="text-xs text-doux">Mot de passe oublié ? Utilisez « Créer le compte admin » : vous recevrez un lien pour en choisir un nouveau.</p>
-      )}
     </form>
   );
 }

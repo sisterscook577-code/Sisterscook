@@ -1,6 +1,6 @@
 # SISTERCOOK
 
-Site de la marque SISTERCOOK : pâtisserie personnalisée et traiteur salé.
+Site de la marque SISTERCOOK : pâtisseries personnalisées et traiteur salé.
 Next.js 16 + Tailwind CSS 4, prêt à déployer sur Netlify ou Vercel.
 
 ## Pages

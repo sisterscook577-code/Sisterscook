@@ -6,7 +6,7 @@ import { SITE } from "@/lib/contenu";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "SISTERCOOK : deux sœurs passionnées de pâtisserie personnalisée et de traiteur fait maison.",
+  description: "SISTERCOOK : deux sœurs passionnées de pâtisseries personnalisées et de traiteur fait maison.",
 };
 
 export default function PageAPropos() {

@@ -23,10 +23,8 @@ Les notifications et les e-mails aux clients s'ajoutent plus tard, quand elle ve
 3. Avant « Deploy », ouvrir « Environment variables » et coller :
    `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `ADMIN_EMAIL` (l'adresse e-mail de l'administratrice).
 4. « Deploy ». Noter l'adresse du site donnée par Netlify.
-5. Dans Supabase : **Authentication** → **URL Configuration** → **Site URL** : coller l'adresse du site, puis
-   ajouter `https://<adresse-du-site>/**` dans « Redirect URLs ». (Sans ça, les liens reçus par e-mail ne mènent pas au site.)
-6. Ouvrir `https://<adresse-du-site>/admin` → « Première fois ? Créer le compte admin » → entrer l'adresse administratrice.
-   Un e-mail arrive : cliquer le lien, choisir un mot de passe. C'est prêt.
+5. Ouvrir `https://<adresse-du-site>/admin` → « Première fois ? Créer le compte admin » → entrer l'adresse administratrice
+   et choisir un mot de passe. C'est prêt, aucun e-mail n'est envoyé. **À faire dès la mise en ligne** : la première inscription avec cette adresse devient l'admin.
 
 Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyés par e-mail).
 
@@ -36,9 +34,10 @@ Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyé
 
 - **Clients** : ils créent leur compte (nom, e-mail, téléphone, mot de passe) au moment d'envoyer leur commande, ou depuis
   l'icône « Mon compte ». Pas d'e-mail de confirmation à cliquer. Ils retrouvent leurs commandes dans « Mon compte ».
-- **Administratrice** : seule l'adresse mise dans `ADMIN_EMAIL` peut créer le compte admin, via un lien reçu dans cette boîte mail.
-- **Mot de passe oublié** : lien « Mot de passe oublié ? » (clients) ou « Créer le compte admin » à nouveau (admin).
-  Ces e-mails partent depuis Supabase (quelques-uns par heure en formule gratuite, suffisant pour ces cas).
+- **Administratrice** : seule l'adresse mise dans `ADMIN_EMAIL` est admin. Elle s'inscrit une fois ; ensuite, plus personne ne peut s'inscrire avec cette adresse.
+- **Mot de passe oublié** : aucun e-mail automatique. L'administratrice supprime son compte dans Supabase et le recrée aussitôt. Un client écrit sur Instagram :
+  il faut alors supprimer son compte dans Supabase (**Authentication** → **Users**) pour qu'il le recrée. Ses commandes restent dans l'admin,
+  mais ne s'affichent plus dans son nouveau compte.
 
 ---
 

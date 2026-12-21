@@ -67,8 +67,3 @@ export async function utilisateurCourant(): Promise<Utilisateur | null> {
   const m = (user.user_metadata ?? {}) as { nom?: string; telephone?: string };
   return { id: user.id, email: user.email, nom: m.nom ?? "", telephone: m.telephone ?? "", admin: estEmailAdmin(user.email) };
 }
-
-/** Adresse du site, pour les liens envoyés par e-mail. */
-export function origine(req: Request) {
-  return new URL(req.url).origin;
-}

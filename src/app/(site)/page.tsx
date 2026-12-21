@@ -37,7 +37,7 @@ export default function Accueil() {
           priority
           className="apparition mx-auto h-auto w-52 sm:w-64"
         />
-        <h1 className="sr-only">SISTERCOOK, pâtisserie personnalisée et traiteur</h1>
+        <h1 className="sr-only">SISTERCOOK, pâtisseries personnalisées et traiteur</h1>
         <p className="apparition mx-auto mt-6 max-w-xl font-serif text-2xl italic leading-snug text-taupe [animation-delay:120ms] sm:text-3xl">
           {SITE.accroche}
         </p>

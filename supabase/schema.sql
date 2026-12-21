@@ -52,7 +52,7 @@ create table if not exists public.dates_bloquees (
 -- Grille de prix des gâteaux (sert à pré-remplir les devis)
 create table if not exists public.prix_gateaux (
   id bigint generated always as identity primary key,
-  type text not null,            -- layer-cake, bento-cake, number-cake, cake-design, autre
+  type text not null,            -- layer-cake, bento-cake, number-cake, letter-cake, piece-montee, cake-design, autre
   parts_min int not null,
   parts_max int not null,
   prix numeric(10, 2) not null,

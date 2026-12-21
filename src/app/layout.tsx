@@ -24,7 +24,7 @@ const allura = Allura({
 
 export const metadata: Metadata = {
   title: {
-    default: "SISTERCOOK · Pâtisserie personnalisée & traiteur",
+    default: "SISTERCOOK · Pâtisseries personnalisées & traiteur",
     template: "%s · SISTERCOOK",
   },
   description:
