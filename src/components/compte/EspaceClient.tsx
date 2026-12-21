@@ -49,6 +49,7 @@ export function EspaceClient() {
           onConnecte={async () => {
             const u = await recharger();
             if (u && retour?.startsWith("/")) router.push(retour);
+            else if (u?.admin) router.push("/admin");
             return u;
           }}
         />

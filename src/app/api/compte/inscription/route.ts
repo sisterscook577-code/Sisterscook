@@ -4,7 +4,7 @@ import { base, causePanne } from "@/lib/supabase";
 
 type NouveauCompte = { email: string; password: string; email_confirm: true; user_metadata: { nom: string; telephone: string } };
 
-/** Crée le compte. Une ancienne invitation admin jamais acceptée (e-mail non confirmé) est simplement terminée. */
+/** Crée un compte normal ; l'admin est reconnue ensuite à son adresse (ADMIN_EMAIL). Une ancienne invitation admin jamais acceptée (e-mail non confirmé) est simplement terminée. */
 async function creerOuTerminer(compte: NouveauCompte) {
   const creation = await base().auth.admin.createUser(compte);
   if (!creation.error || !estEmailAdmin(compte.email)) return creation;
@@ -21,13 +21,9 @@ export async function POST(req: Request) {
   const telephone = String(c.telephone ?? "").trim().slice(0, 30);
   const motDePasse = String(c.motDePasse ?? "");
 
-  // L'adresse ADMIN_EMAIL devient administratrice en s'inscrivant (une seule fois : ensuite, le compte existe déjà).
-  const admin = estEmailAdmin(email);
-  if (c.admin && !admin) return Response.json({ message: "Cette adresse n'est pas celle de l'administratrice." }, { status: 403 });
-
-  if (!admin && nom.length < 2) return Response.json({ message: "Indiquez votre nom et prénom." }, { status: 400 });
+  if (nom.length < 2) return Response.json({ message: "Indiquez votre nom et prénom." }, { status: 400 });
   if (!EMAIL_RE.test(email)) return Response.json({ message: "Cette adresse e-mail ne semble pas valide." }, { status: 400 });
-  if (!admin && !TEL_RE.test(telephone)) return Response.json({ message: "Ce numéro de téléphone ne semble pas valide." }, { status: 400 });
+  if (!TEL_RE.test(telephone)) return Response.json({ message: "Ce numéro de téléphone ne semble pas valide." }, { status: 400 });
   if (motDePasse.length < 8) return Response.json({ message: "Choisissez un mot de passe d'au moins 8 caractères." }, { status: 400 });
 
   const { error } = await creerOuTerminer({
@@ -47,5 +43,5 @@ export async function POST(req: Request) {
   const { data, error: e2 } = await clientAuth().auth.signInWithPassword({ email, password: motDePasse });
   if (e2 || !data.session) return Response.json({ message: "Compte créé : connectez-vous." }, { status: 200 });
   await ouvrirSession(data.session);
-  return Response.json({ ok: true, admin });
+  return Response.json({ ok: true, admin: estEmailAdmin(email) });
 }
