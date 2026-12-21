@@ -13,7 +13,7 @@
   "zone": "",
   "infosCommande": [
     "Les gâteaux personnalisés sont réalisés sur devis : votre demande est étudiée puis confirmée par nos soins.",
-    "La commande est validée après acceptation du devis et versement d'un acompte.",
+    "Un acompte de 50 % est demandé pour valider la commande. Aucun paiement ne se fait sur le site.",
     "Pour le salé, chaque référence se commande à partir de 5 pièces."
   ],
   "aPropos": {
@@ -38,5 +38,14 @@
         "texte": "Nous mettons autant de soin dans le goût que dans la décoration."
       }
     ]
+  },
+  "acomptePourcentage": 50,
+  "emailClient": {
+    "sujetGateau": "Merci pour votre demande de gâteau · SISTERCOOK",
+    "sujetSale": "Merci pour votre commande · SISTERCOOK",
+    "introGateau": "Merci pour votre demande de gâteau personnalisé ! Nous l'étudions avec attention et revenons vers vous très vite avec un devis.",
+    "introSale": "Merci pour votre commande traiteur salé ! Nous revenons vers vous très vite pour la confirmer.",
+    "acompte": "Pour valider définitivement votre commande, un acompte de 50 % du montant total vous sera demandé. Nous vous indiquerons les modalités de règlement lors de la confirmation.",
+    "signature": "À très vite,\nLes sœurs SISTERCOOK"
   }
 }

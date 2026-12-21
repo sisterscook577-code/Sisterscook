@@ -1,6 +1,6 @@
-import { SALE, formatPrix } from "@/lib/contenu";
+import { SALE, SITE, formatPrix } from "@/lib/contenu";
 import { INFOS_VIDES, dateFr, validerInfos, type InfosCommande } from "@/lib/commandeSale";
-import { echapper, envoiConfigure, envoyerEmail, tableauHtml } from "@/lib/envoi";
+import { echapper, envoiConfigure, envoyerEmail, envoyerRemerciement, tableauHtml } from "@/lib/envoi";
 
 export async function POST(req: Request) {
   if (!envoiConfigure()) {
@@ -72,5 +72,19 @@ export async function POST(req: Request) {
     console.error(err);
     return Response.json({ message: "L'envoi n'a pas abouti." }, { status: 502 });
   }
-  return Response.json({ ok: true });
+  const remerciement = await envoyerRemerciement({
+    a: infos.email,
+    prenom: infos.nom.trim().split(/\s+/)[0],
+    sujet: SITE.emailClient.sujetSale,
+    intro: SITE.emailClient.introSale,
+    acompte: SITE.emailClient.acompte,
+    signature: SITE.emailClient.signature,
+    details: [
+      ...lignes.map((l) => [l.produit.nom, `${l.quantite} pièces`] as [string, unknown]),
+      ["Total", `${formatPrix(total)}${totalComplet ? "" : " + prix sur demande"}`],
+      ["Date de l'événement", dateFr(infos.date)],
+      ["Récupération", infos.mode === "livraison" ? `Livraison : ${infos.adresse}` : "Retrait"],
+    ],
+  });
+  return Response.json({ ok: true, remerciement });
 }

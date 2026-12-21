@@ -26,6 +26,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   const [statut, setStatut] = useState<"idle" | "envoi" | "ok" | "erreur">("idle");
   const [messageErreur, setMessageErreur] = useState("");
   const [copie, setCopie] = useState(false);
+  const [mailEnvoye, setMailEnvoye] = useState(false);
   const [chargementPhotos, setChargementPhotos] = useState(false);
   const titreRef = useRef<HTMLHeadingElement>(null);
   const premierRendu = useRef(true);
@@ -120,6 +121,8 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
       const res = await fetch("/api/demande-gateau", { method: "POST", body: fd });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.message || "L'envoi n'a pas abouti.");
+      setMailEnvoye(Boolean(json.remerciement));
+      setMailEnvoye(Boolean(json.remerciement));
       setStatut("ok");
       sessionStorage.removeItem(CLE_BROUILLON);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -149,6 +152,10 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
         <p className="mt-4 text-doux">
           Nous allons l&apos;étudier et revenir vers vous à l&apos;adresse <strong className="font-normal text-taupe">{d.email}</strong> avec
           un devis personnalisé. Votre commande sera confirmée après acceptation du devis et versement de l&apos;acompte.
+        </p>
+        <p className="mt-3 text-sm text-taupe">
+          Un acompte de {SITE.acomptePourcentage} % sera demandé pour valider la commande.
+          {mailEnvoye && " Un e-mail de confirmation vient de vous être envoyé."}
         </p>
         <Link href="/" className={`${boutonContour} mt-8`}>
           Retour à l&apos;accueil

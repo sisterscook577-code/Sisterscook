@@ -37,6 +37,11 @@ Les demandes (gâteau avec photos jointes, commande salée, contact) sont envoy�
 | `COMMANDES_EMAIL` | adresse(s) qui reçoivent les demandes (séparées par des virgules) |
 | `EXPEDITEUR_EMAIL` | facultatif : expéditeur sur un domaine vérifié, ex. `SISTERCOOK <commandes@votredomaine.fr>` |
 
+**E-mail de remerciement au client** : à chaque demande, le client reçoit un e-mail de remerciement qui rappelle l'acompte de 50 %
+(textes modifiables dans `site.json` → `emailClient`). Resend n'autorise l'envoi vers les clients qu'avec un domaine vérifié :
+ce mail part donc seulement quand `EXPEDITEUR_EMAIL` est renseigné avec une adresse de ce domaine. Le site n'annonce
+l'envoi de ce mail que s'il est vraiment parti.
+
 Tant que ces variables ne sont pas renseignées, le site l'indique clairement aux clients et leur propose
 de copier leur demande pour l'envoyer sur Instagram : aucun formulaire ne fait croire qu'il a envoyé quelque chose.
 

@@ -1,6 +1,6 @@
-import { SUCRE } from "@/lib/contenu";
+import { SITE, SUCRE } from "@/lib/contenu";
 import { MAX_PHOTOS, resume, valider, VIDE, type DemandeGateau } from "@/lib/demandeGateau";
-import { envoiConfigure, envoyerEmail, tableauHtml, type PieceJointe } from "@/lib/envoi";
+import { envoiConfigure, envoyerEmail, envoyerRemerciement, tableauHtml, type PieceJointe } from "@/lib/envoi";
 
 const TAILLE_MAX_TOTALE = 4 * 1024 * 1024; // limite Vercel ≈ 4,5 Mo par requête
 
@@ -60,5 +60,14 @@ export async function POST(req: Request) {
     console.error(err);
     return Response.json({ message: "L'envoi n'a pas abouti." }, { status: 502 });
   }
-  return Response.json({ ok: true });
+  const remerciement = await envoyerRemerciement({
+    a: d.email,
+    prenom: d.nom.trim().split(/\s+/)[0],
+    sujet: SITE.emailClient.sujetGateau,
+    intro: SITE.emailClient.introGateau,
+    acompte: SITE.emailClient.acompte,
+    signature: SITE.emailClient.signature,
+    details: resume(d),
+  });
+  return Response.json({ ok: true, remerciement });
 }

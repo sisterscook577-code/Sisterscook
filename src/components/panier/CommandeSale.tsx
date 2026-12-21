@@ -22,6 +22,7 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
   const [statut, setStatut] = useState<"idle" | "envoi" | "erreur">("idle");
   const [messageErreur, setMessageErreur] = useState("");
   const [copie, setCopie] = useState(false);
+  const [mailEnvoye, setMailEnvoye] = useState(false);
   const haut = useRef<HTMLDivElement>(null);
   const dateMin = useDateMinimum();
 
@@ -67,6 +68,8 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.message || "L'envoi n'a pas abouti.");
+      setMailEnvoye(Boolean(json.remerciement));
+      setMailEnvoye(Boolean(json.remerciement));
       setVue("ok");
       setStatut("idle");
       vider();
@@ -109,6 +112,10 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
         <p className="mt-4 text-doux">
           Nous revenons vers vous très vite à l&apos;adresse <strong className="font-normal text-taupe">{infos.email}</strong> ou par téléphone
           pour confirmer votre commande.
+        </p>
+        <p className="mt-3 text-sm text-taupe">
+          Un acompte de {SITE.acomptePourcentage} % sera demandé pour valider la commande.
+          {mailEnvoye && " Un e-mail de confirmation vient de vous être envoyé."}
         </p>
         <Link href="/" className={`${boutonContour} mt-8`}>
           Retour à l&apos;accueil
