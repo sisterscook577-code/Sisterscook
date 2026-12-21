@@ -7,14 +7,17 @@ const TABLES = ["commandes", "devis", "dates_bloquees", "prix_gateaux", "prix_op
 function typeCle() {
   const cle = cleBase();
   if (cle.startsWith("sb_secret_")) return "secrete";
-  if (cle.startsWith("sb_publishable_")) return "publique (mauvaise clé)";
+  if (cle.startsWith("sb_publishable_")) return "publique, format sb_publishable_ (mauvaise clé)";
   try {
     const { role } = JSON.parse(Buffer.from(cle.split(".")[1], "base64url").toString());
-    return role === "service_role" ? "secrete" : "publique (mauvaise clé)";
+    return role === "service_role" ? "secrete" : "publique, ancien format anon (mauvaise clé)";
   } catch {
     return "inconnue";
   }
 }
+
+/** Date de construction du site : montre si un nouveau déploiement a bien eu lieu. */
+const CONSTRUIT_LE = process.env.DATE_CONSTRUCTION;
 
 /** Contrôle en lecture seule de la liaison avec Supabase : n'affiche ni clé ni donnée. */
 export async function GET() {
@@ -30,6 +33,7 @@ export async function GET() {
   return Response.json(
     {
       configure: true,
+      construitLe: CONSTRUIT_LE,
       projet: new URL(urlBase()).hostname.split(".")[0],
       cle: typeCle(),
       tables: Object.fromEntries(tables),
