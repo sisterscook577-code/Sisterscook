@@ -8,7 +8,7 @@ Next.js 16 + Tailwind CSS 4, prêt à déployer sur Netlify ou Vercel.
 - `/` : logo, accroche, choix entre l'univers **Sucré** et l'univers **Salé**
 - `/sucre` : créations sucrées, saveurs, bouton « Personnaliser » par catégorie
 - `/sucre/personnaliser` : demande de devis en 7 étapes avec photos d'inspiration
-- `/sale` : menu salé avec prix, quantités (minimum 5 pièces) et panier
+- `/sale` : menu salé avec prix, quantités (minimum 10 pièces) et panier
 - `/sale/commande` : panier modifiable, informations, récapitulatif, envoi
 - `/galerie`, `/a-propos`, `/contact`
 

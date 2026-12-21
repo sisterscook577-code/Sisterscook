@@ -1,5 +1,5 @@
 {
-  "minimumParReference": 5,
+  "minimumParReference": 10,
   "introduction": "Des pièces salées faites maison pour vos buffets, apéritifs et réceptions.",
   "produits": [
     { "id": "mini-burger", "nom": "Mini burger", "description": "", "prix": 1.5, "image": "" },
