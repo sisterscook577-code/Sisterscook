@@ -12,6 +12,22 @@ Comptez environ 45 minutes. Rien n'est à coder : on crée des comptes, on copie
 
 ---
 
+## Démarrage express (15 minutes, gratuit)
+
+Pour commencer, **4 variables suffisent** : les commandes sont enregistrées et visibles dans l'admin.
+Les notifications et les e-mails aux clients s'ajoutent plus tard, quand elle veut.
+
+1. **Étape 1** ci-dessous (Supabase) : noter `SUPABASE_URL` et la clé secrète.
+2. Créer un compte **netlify.com** (gratuit, usage commercial autorisé) en se connectant avec GitHub,
+   « Add new project » → « Import an existing project » → choisir le dépôt.
+3. Avant « Deploy », ouvrir « Environment variables » et coller :
+   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`.
+4. « Deploy ». Ouvrir l'adresse donnée par Netlify suivie de `/admin` et se connecter.
+
+Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyés par e-mail).
+
+---
+
 ## Étape 1 · Base de données (Supabase, gratuit)
 
 1. Aller sur **supabase.com**, « Start your project », créer un compte avec l'e-mail de la propriétaire.
@@ -72,7 +88,7 @@ Chez Vercel : projet → **Settings** → **Environment Variables**. Ajouter cha
 | `SUPABASE_SERVICE_ROLE_KEY` | clé secrète de l'étape 1 | oui |
 | `ADMIN_EMAIL` | l'adresse qui aura le droit d'ouvrir l'admin | oui |
 | `ADMIN_MOT_DE_PASSE` | un mot de passe solide (12 caractères ou plus) | oui |
-| `ADMIN_SECRET` | ligne générée à l'étape 3 | oui |
+| `ADMIN_SECRET` | ligne générée à l'étape 3 | conseillé (sinon dérivée de la clé Supabase) |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | ligne générée à l'étape 3 | pour les notifications |
 | `VAPID_PRIVATE_KEY` | ligne générée à l'étape 3 | pour les notifications |
 | `VAPID_CONTACT` | `mailto:` suivi de l'e-mail de la propriétaire | pour les notifications |
@@ -107,12 +123,11 @@ Puis **Deployments** → les trois points du dernier déploiement → **Redeploy
 
 ## Quel hébergeur ?
 
-La formule gratuite de Vercel (« Hobby ») est réservée à un usage personnel ou non commercial : pour une vraie boutique, il faut une formule payante.
+| Option | Coût | Usage commercial | Remarques |
+|---|---|---|---|
+| **Netlify gratuit** (conseillé pour démarrer) | 0 € | autorisé | 300 crédits par mois, soit environ 15 Go de trafic et 20 mises en ligne. Largement assez pour une petite boutique. Si la limite est dépassée, le site s'arrête jusqu'au mois suivant (ou passer à 9 $/mois). |
+| Vercel gratuit (Hobby) | 0 € | **interdit** (usage personnel ou non commercial seulement) | Ne pas l'utiliser pour la boutique. |
+| Vercel Pro | 20 $/mois | autorisé | Le site y tourne déjà sans souci. |
+| Cloudflare (Workers) | 0 € ou 5 $/mois | autorisé | Demande d'adapter le projet : déconseillé pour une débutante. |
 
-| Option | Coût | Simplicité |
-|---|---|---|
-| **Vercel Pro** (conseillé) | 20 $/mois | Le site est déjà prêt pour Vercel : rien à changer. |
-| Netlify Personal | 9 $/mois | Fonctionne avec Next.js, mais le site n'y a pas été testé : prévoir des vérifications. |
-| Cloudflare Workers (payant) | 5 $/mois | Le moins cher, mais demande d'adapter le projet (adaptateur OpenNext) : plus technique. |
-
-À ajouter éventuellement : le nom de domaine (environ 10 € par an) et Supabase Pro (25 $/mois) si l'activité grandit.
+À ajouter éventuellement : le nom de domaine (environ 10 € par an), nécessaire pour envoyer des e-mails aux clients.
