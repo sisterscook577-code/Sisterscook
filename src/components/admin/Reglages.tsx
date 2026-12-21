@@ -12,6 +12,18 @@ function versUint8(base64: string) {
   return Uint8Array.from(brut, (c) => c.charCodeAt(0));
 }
 
+/** Garde l'abonnement existant s'il utilise la bonne clé, sinon en crée un nouveau. */
+async function abonner(reg: ServiceWorkerRegistration, cle: string) {
+  const attendue = versUint8(cle);
+  const existant = await reg.pushManager.getSubscription();
+  if (existant) {
+    const actuelle = new Uint8Array(existant.options.applicationServerKey ?? new ArrayBuffer(0));
+    if (actuelle.length === attendue.length && actuelle.every((o, i) => o === attendue[i])) return existant;
+    await existant.unsubscribe();
+  }
+  return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: attendue });
+}
+
 const LIGNES: [keyof Statut, string, string][] = [
   ["base", "Enregistrement des commandes", "Les commandes et photos sont gardées dans votre espace."],
   ["emailBoutique", "Copie des commandes par e-mail", "Vous recevez aussi chaque commande dans votre boîte mail."],
@@ -37,11 +49,8 @@ export function Reglages() {
       }
       const permission = await Notification.requestPermission();
       if (permission !== "granted") throw new Error("Les notifications ont été refusées. Autorisez-les dans les réglages du téléphone.");
-      const reg = await navigator.serviceWorker.register("/sw.js");
-      await navigator.serviceWorker.ready;
-      const abonnement =
-        (await reg.pushManager.getSubscription()) ??
-        (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: versUint8(statut!.clePublique!) }));
+      await navigator.serviceWorker.register("/sw.js");
+      const abonnement = await abonner(await navigator.serviceWorker.ready, statut!.clePublique!);
       await apiAdmin("/api/admin/push", { method: "POST", body: JSON.stringify(abonnement.toJSON()) });
       setActives(true);
       setMessage("Notifications activées. Une notification de test vient d'être envoyée.");

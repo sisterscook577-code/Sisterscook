@@ -1,6 +1,6 @@
 import { exigerAdmin } from "@/lib/auth";
 import { emailClientConfigure, envoiConfigure } from "@/lib/envoi";
-import { pushConfigure } from "@/lib/push";
+import { clePubliquePush, pushConfigure } from "@/lib/push";
 import { baseConfiguree } from "@/lib/supabase";
 
 export async function GET() {
@@ -11,6 +11,6 @@ export async function GET() {
     emailBoutique: envoiConfigure(),
     emailClient: emailClientConfigure(),
     notifications: pushConfigure(),
-    clePublique: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null,
+    clePublique: clePubliquePush(),
   });
 }
