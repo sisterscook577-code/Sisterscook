@@ -1,7 +1,7 @@
 # Mettre le site SISTERCOOK en route (au nom de la propriétaire)
 
 Tous les comptes ci-dessous sont créés **avec l'adresse e-mail de la propriétaire**.
-Comptez environ 45 minutes. Rien n'est à coder : on crée des comptes, on copie des clés, on les colle.
+Le démarrage express prend environ 15 minutes ; tout activer, environ 45 minutes. Rien n'est à coder : on crée des comptes, on copie des clés, on les colle.
 
 À la fin, vous aurez :
 
@@ -14,17 +14,31 @@ Comptez environ 45 minutes. Rien n'est à coder : on crée des comptes, on copie
 
 ## Démarrage express (15 minutes, gratuit)
 
-Pour commencer, **4 variables suffisent** : les commandes sont enregistrées et visibles dans l'admin.
+Pour commencer, **3 variables suffisent** : les clients créent leur compte, commandent, et les commandes sont visibles dans l'admin.
 Les notifications et les e-mails aux clients s'ajoutent plus tard, quand elle veut.
 
 1. **Étape 1** ci-dessous (Supabase) : noter `SUPABASE_URL` et la clé secrète.
 2. Créer un compte **netlify.com** (gratuit, usage commercial autorisé) en se connectant avec GitHub,
    « Add new project » → « Import an existing project » → choisir le dépôt.
 3. Avant « Deploy », ouvrir « Environment variables » et coller :
-   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_EMAIL`, `ADMIN_MOT_DE_PASSE`.
-4. « Deploy ». Ouvrir l'adresse donnée par Netlify suivie de `/admin` et se connecter.
+   `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `ADMIN_EMAIL` (l'adresse e-mail de l'administratrice).
+4. « Deploy ». Noter l'adresse du site donnée par Netlify.
+5. Dans Supabase : **Authentication** → **URL Configuration** → **Site URL** : coller l'adresse du site, puis
+   ajouter `https://<adresse-du-site>/**` dans « Redirect URLs ». (Sans ça, les liens reçus par e-mail ne mènent pas au site.)
+6. Ouvrir `https://<adresse-du-site>/admin` → « Première fois ? Créer le compte admin » → entrer l'adresse administratrice.
+   Un e-mail arrive : cliquer le lien, choisir un mot de passe. C'est prêt.
 
 Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyés par e-mail).
+
+---
+
+## Les comptes
+
+- **Clients** : ils créent leur compte (nom, e-mail, téléphone, mot de passe) au moment d'envoyer leur commande, ou depuis
+  l'icône « Mon compte ». Pas d'e-mail de confirmation à cliquer. Ils retrouvent leurs commandes dans « Mon compte ».
+- **Administratrice** : seule l'adresse mise dans `ADMIN_EMAIL` peut créer le compte admin, via un lien reçu dans cette boîte mail.
+- **Mot de passe oublié** : lien « Mot de passe oublié ? » (clients) ou « Créer le compte admin » à nouveau (admin).
+  Ces e-mails partent depuis Supabase (quelques-uns par heure en formule gratuite, suffisant pour ces cas).
 
 ---
 
@@ -64,7 +78,7 @@ Sur un ordinateur où le projet est installé, lancer :
 npm run cles
 ```
 
-Trois lignes s'affichent (`ADMIN_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`) : les copier telles quelles pour l'étape 5.
+Deux lignes s'affichent (`NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`) : les copier telles quelles pour l'étape 5. Elles ne servent qu'aux notifications.
 
 ---
 
@@ -73,22 +87,21 @@ Trois lignes s'affichent (`ADMIN_SECRET`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID
 1. La propriétaire crée un compte **GitHub** (gratuit) avec son e-mail.
 2. Nathan lui transfère le dépôt : GitHub → dépôt `Sisterscook` → **Settings** → **Transfer ownership**.
    Ensuite elle ajoute Nathan comme collaborateur (**Settings → Collaborators**) pour qu'il puisse continuer à faire des modifications.
-3. Elle crée un compte chez l'hébergeur (voir « Quel hébergeur ? » plus bas ; conseil : **Vercel Pro**) en se connectant **avec GitHub**.
-4. « Add New… » → « Project » → importer `Sisterscook`. Ne rien changer aux réglages de build.
+3. Elle crée un compte chez l'hébergeur (voir « Quel hébergeur ? » plus bas ; conseil pour démarrer : **Netlify gratuit**) en se connectant **avec GitHub**.
+4. « Add new project » → « Import an existing project » → choisir `Sisterscook`. Ne rien changer aux réglages de build : Netlify reconnaît Next.js tout seul.
 
 ---
 
 ## Étape 5 · Coller les variables
 
-Chez Vercel : projet → **Settings** → **Environment Variables**. Ajouter chaque ligne (nom à gauche, valeur à droite), cocher **Production** et **Preview**.
+Chez Netlify : projet → **Project configuration** → **Environment variables**. Ajouter chaque ligne (nom, puis valeur).
+(Chez Vercel : projet → **Settings** → **Environment Variables**.)
 
 | Nom | Valeur | Obligatoire ? |
 |---|---|---|
 | `SUPABASE_URL` | Project URL de l'étape 1 | oui |
 | `SUPABASE_SERVICE_ROLE_KEY` | clé secrète de l'étape 1 | oui |
-| `ADMIN_EMAIL` | l'adresse qui aura le droit d'ouvrir l'admin | oui |
-| `ADMIN_MOT_DE_PASSE` | un mot de passe solide (12 caractères ou plus) | oui |
-| `ADMIN_SECRET` | ligne générée à l'étape 3 | conseillé (sinon dérivée de la clé Supabase) |
+| `ADMIN_EMAIL` | l'adresse de l'administratrice (la seule qui peut créer le compte admin) | oui |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | ligne générée à l'étape 3 | pour les notifications |
 | `VAPID_PRIVATE_KEY` | ligne générée à l'étape 3 | pour les notifications |
 | `VAPID_CONTACT` | `mailto:` suivi de l'e-mail de la propriétaire | pour les notifications |
@@ -96,13 +109,14 @@ Chez Vercel : projet → **Settings** → **Environment Variables**. Ajouter cha
 | `COMMANDES_EMAIL` | adresse qui reçoit une copie de chaque commande | pour les e-mails |
 | `EXPEDITEUR_EMAIL` | ex. `SISTERCOOK <commandes@sisterscook.fr>` (domaine vérifié) | pour écrire aux clients |
 
-Puis **Deployments** → les trois points du dernier déploiement → **Redeploy**, pour que les variables soient prises en compte.
+Puis **Deploys** → **Trigger deploy** (chez Vercel : **Deployments** → trois points → **Redeploy**), pour que les variables soient prises en compte.
 
 ---
 
 ## Étape 6 · Installer l'admin sur le téléphone
 
-1. Ouvrir `https://<adresse-du-site>/admin` et se connecter avec `ADMIN_EMAIL` et `ADMIN_MOT_DE_PASSE`.
+1. Ouvrir `https://<adresse-du-site>/admin` et se connecter avec l'adresse administratrice et son mot de passe
+   (la première fois : « Créer le compte admin », voir le démarrage express).
 2. **iPhone** : dans Safari, bouton Partager → « Sur l'écran d'accueil ». **Android** : menu ⋮ → « Installer l'application ».
 3. Ouvrir l'app depuis la nouvelle icône → onglet **Réglages** → « Activer les notifications » → accepter. Une notification de test arrive.
 4. Dans **Réglages**, les 4 lignes doivent indiquer « Actif » (ou « À configurer » pour les e-mails clients si pas encore de domaine).

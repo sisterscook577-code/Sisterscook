@@ -58,6 +58,17 @@ export function Header() {
 
         <div className="flex items-center gap-1">
           <Link
+            href="/compte"
+            className="flex size-11 items-center justify-center rounded-full text-taupe transition-colors hover:bg-creme"
+            aria-label="Mon compte"
+            title="Mon compte"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
+            </svg>
+          </Link>
+          <Link
             href="/sale/commande"
             className="relative flex size-11 items-center justify-center rounded-full text-taupe transition-colors hover:bg-creme"
             aria-label={`Panier salé${pret && nombrePieces ? `, ${nombrePieces} pièces` : ""}`}

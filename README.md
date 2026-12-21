@@ -1,7 +1,7 @@
 # SISTERCOOK
 
 Site de la marque SISTERCOOK : pâtisserie personnalisée et traiteur salé.
-Next.js 16 + Tailwind CSS 4, prêt à déployer sur Vercel.
+Next.js 16 + Tailwind CSS 4, prêt à déployer sur Netlify ou Vercel.
 
 ## Pages
 
@@ -37,7 +37,7 @@ Les commandes sont enregistrées dans Supabase si la base est configurée, et/ou
 ## Réception des demandes par e-mail
 
 Les demandes (gâteau avec photos jointes, commande salée, contact) sont envoyées par e-mail via [Resend](https://resend.com).
-À configurer dans Vercel → Settings → Environment Variables, puis redéployer :
+À configurer dans les variables d'environnement de l'hébergeur (Netlify ou Vercel), puis redéployer :
 
 | Variable | Rôle |
 | --- | --- |

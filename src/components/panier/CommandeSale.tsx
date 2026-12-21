@@ -9,6 +9,8 @@ import { MESSAGE_DELAI } from "@/lib/dates";
 import { useDateMinimum } from "@/lib/useDateMinimum";
 import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "@/components/formulaire/champs";
+import { BlocCompte, doitSeConnecter } from "@/components/compte/BlocCompte";
+import { useCompte } from "@/components/compte/useCompte";
 import { Photo } from "@/components/Photo";
 import { MINIMUM, usePanier } from "./PanierContext";
 import { Quantite } from "./Quantite";
@@ -24,6 +26,10 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
   const [messageErreur, setMessageErreur] = useState("");
   const [copie, setCopie] = useState(false);
   const [mailEnvoye, setMailEnvoye] = useState(false);
+  const compte = useCompte((u) =>
+    setInfos((x) => ({ ...x, nom: x.nom || u.nom, email: x.email || u.email, telephone: x.telephone || u.telephone })),
+  );
+  const bloqueParCompte = doitSeConnecter(compte);
   const haut = useRef<HTMLDivElement>(null);
   const dateMin = useDateMinimum();
   const bloquees = useDatesBloquees();
@@ -75,7 +81,6 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.message || "L'envoi n'a pas abouti.");
-      setMailEnvoye(Boolean(json.remerciement));
       setMailEnvoye(Boolean(json.remerciement));
       setVue("ok");
       setStatut("idle");
@@ -278,6 +283,7 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
               ))}
           </dl>
           {!envoiActif && <AvisEnvoiInactif className="mt-6" />}
+          {envoiActif && <BlocCompte compte={compte} className="mt-6" />}
           {statut === "erreur" && (
             <p className="mt-6 rounded-2xl border border-rose/40 bg-poudre/40 px-5 py-4 text-sm text-encre" role="alert">
               {messageErreur} Votre panier est conservé : réessayez dans un instant, ou écrivez-nous sur{" "}
@@ -289,7 +295,7 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
           )}
           <div className="mt-8 flex flex-col gap-3">
             {envoiActif ? (
-              <button type="button" onClick={envoyer} disabled={statut === "envoi"} className={boutonPlein}>
+              <button type="button" onClick={envoyer} disabled={statut === "envoi" || bloqueParCompte || !compte.pret} className={boutonPlein}>
                 {statut === "envoi" ? "Envoi en cours…" : "Envoyer ma commande"}
               </button>
             ) : (

@@ -3,11 +3,16 @@ import { INFOS_VIDES, dateFr, validerInfos, type InfosCommande } from "@/lib/com
 import { echapper, envoiConfigure, envoyerEmail, envoyerRemerciement, tableauHtml } from "@/lib/envoi";
 import { notifierAdmins } from "@/lib/push";
 import { receptionActive } from "@/lib/reception";
+import { comptesActifs, utilisateurCourant } from "@/lib/session";
 import { base, baseConfiguree, datesBloquees } from "@/lib/supabase";
 
 export async function POST(req: Request) {
   if (!receptionActive()) {
     return Response.json({ message: "L'envoi en ligne n'est pas encore activé." }, { status: 503 });
+  }
+  const client = await utilisateurCourant();
+  if (comptesActifs() && !client) {
+    return Response.json({ message: "Connectez-vous ou créez un compte pour envoyer votre commande." }, { status: 401 });
   }
   let corps: { infos?: Partial<InfosCommande>; panier?: { id: string; quantite: number }[] };
   try {
@@ -74,6 +79,7 @@ export async function POST(req: Request) {
   if (baseConfiguree()) {
     const { error } = await base().from("commandes").insert({
       type: "sale",
+      client_id: client?.id ?? null,
       date_evenement: infos.date,
       nom: infos.nom.trim(),
       email: infos.email.trim(),

@@ -25,6 +25,9 @@ create table if not exists public.commandes (
 );
 create index if not exists commandes_date_idx on public.commandes (date_evenement);
 create index if not exists commandes_statut_idx on public.commandes (statut);
+-- Compte client qui a passé la commande (comptes gérés par Supabase Auth)
+alter table public.commandes add column if not exists client_id uuid references auth.users (id) on delete set null;
+create index if not exists commandes_client_idx on public.commandes (client_id);
 
 -- Devis (un devis par commande sucrée, modifiable jusqu'à l'envoi)
 create table if not exists public.devis (
