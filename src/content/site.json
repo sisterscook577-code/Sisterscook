@@ -1,0 +1,51 @@
+{
+  "nom": "SISTERCOOK",
+  "accroche": "Pâtisserie personnalisée & traiteur, faits main avec amour.",
+  "delaiMinimumJours": 5,
+  "imagesUnivers": {
+    "sucre": "",
+    "sale": ""
+  },
+  "instagram": "https://www.instagram.com/sisterscook",
+  "instagramPseudo": "@sisterscook",
+  "email": "",
+  "telephone": "",
+  "zone": "",
+  "infosCommande": [
+    "Les gâteaux personnalisés sont réalisés sur devis : votre demande est étudiée puis confirmée par nos soins.",
+    "Un acompte de 50 % est demandé pour valider la commande. Aucun paiement ne se fait sur le site.",
+    "Pour le salé, chaque référence se commande à partir de 5 pièces."
+  ],
+  "aPropos": {
+    "titre": "Deux sœurs, une même passion",
+    "intro": "SISTERCOOK, c'est l'histoire de deux sœurs qui ont grandi entre les fouets, les poches à douille et les tables de fête.",
+    "paragraphes": [
+      "Chaque création est imaginée pour vous : un gâteau qui raconte votre événement, des couleurs choisies avec soin, des saveurs généreuses et une finition soignée jusqu'au moindre détail.",
+      "Côté salé, nous préparons des mignardises et pièces apéritives faites maison pour vos buffets, anniversaires, baptêmes et toutes vos réceptions.",
+      "Tout est réalisé à la main, en petites quantités, pour garder ce goût du fait maison et cette attention que l'on porte à chaque commande."
+    ],
+    "valeurs": [
+      {
+        "titre": "Fait main",
+        "texte": "Chaque gâteau et chaque pièce salée sont préparés par nos soins."
+      },
+      {
+        "titre": "Sur mesure",
+        "texte": "Votre thème, vos couleurs, vos saveurs : nous créons à partir de vos envies."
+      },
+      {
+        "titre": "Avec le cœur",
+        "texte": "Nous mettons autant de soin dans le goût que dans la décoration."
+      }
+    ]
+  },
+  "acomptePourcentage": 50,
+  "emailClient": {
+    "sujetGateau": "Merci pour votre demande de gâteau · SISTERCOOK",
+    "sujetSale": "Merci pour votre commande · SISTERCOOK",
+    "introGateau": "Merci pour votre demande de gâteau personnalisé ! Nous l'étudions avec attention et revenons vers vous très vite avec un devis.",
+    "introSale": "Merci pour votre commande traiteur salé ! Nous revenons vers vous très vite pour la confirmer.",
+    "acompte": "Pour valider définitivement votre commande, un acompte de 50 % du montant total vous sera demandé. Nous vous indiquerons les modalités de règlement lors de la confirmation.",
+    "signature": "À très vite,\nLes sœurs SISTERCOOK"
+  }
+}
