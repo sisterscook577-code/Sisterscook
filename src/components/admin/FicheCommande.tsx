@@ -139,7 +139,7 @@ export function FicheCommande() {
         </section>
       )}
 
-      {c.type === "sucre" && <EditeurDevis commandeId={c.id} onEnvoye={() => setC((x) => (x ? { ...x, statut: "devis_envoye" } : x))} />}
+      {c.type === "sucre" && <EditeurDevis commandeId={c.id} annulee={c.statut === "annulee"} onEnvoye={() => setC((x) => (x ? { ...x, statut: "devis_envoye" } : x))} />}
 
       <section className="rounded-2xl border border-sable bg-white p-5">
         <label htmlFor="note" className="font-serif text-2xl text-encre">Note interne</label>

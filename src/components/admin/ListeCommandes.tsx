@@ -21,7 +21,7 @@ type Ligne = {
 const FILTRES = [
   { id: "a-venir", label: "À venir" },
   { id: "nouvelle", label: "Nouvelles" },
-  { id: "devis_envoye", label: "Devis envoyés" },
+  { id: "devis_envoye", label: "Devis validés" },
   { id: "confirmee", label: "Confirmées" },
   { id: "toutes", label: "Toutes" },
 ];

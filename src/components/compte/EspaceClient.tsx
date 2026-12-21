@@ -6,6 +6,8 @@ import { useEffect, useState } from "react";
 import { STATUTS, dateCourte } from "@/components/admin/api";
 import { boutonContour, boutonPlein } from "@/components/ui";
 import { formatPrix } from "@/lib/contenu";
+import type { LigneDevis } from "@/lib/devis";
+import { DemandeAnnulable } from "./DemandeAnnulable";
 import { FormulaireCompte } from "./FormulaireCompte";
 import { useCompte } from "./useCompte";
 
@@ -16,7 +18,7 @@ type Cmd = {
   statut: string;
   date_evenement: string;
   total_estime: number | null;
-  devis: { total: number; statut: string } | null;
+  devis: { total: number; lignes: LigneDevis[]; acompte_pourcent: number; message: string | null } | null;
 };
 
 export function EspaceClient() {
@@ -83,7 +85,7 @@ export function EspaceClient() {
         ) : (
           <ul className="mt-3 divide-y divide-sable">
             {commandes.map((c) => {
-              const montant = c.devis?.statut === "envoye" ? c.devis.total : c.total_estime;
+              const montant = c.devis?.total ?? c.total_estime;
               return (
                 <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                   <div>
@@ -93,6 +95,30 @@ export function EspaceClient() {
                   <span className={`rounded-full px-3 py-1 text-xs ${STATUTS[c.statut]?.classe ?? ""}`}>
                     {c.statut === "nouvelle" ? "Reçue" : STATUTS[c.statut]?.label ?? c.statut}
                   </span>
+                  {c.devis && c.statut !== "annulee" && (
+                    <details className="w-full rounded-xl bg-creme p-4 text-sm">
+                      <summary className="cursor-pointer text-taupe">Voir le devis</summary>
+                      {c.devis.message && <p className="mt-3 whitespace-pre-line text-encre">{c.devis.message}</p>}
+                      <ul className="mt-3 divide-y divide-sable">
+                        {c.devis.lignes.map((l, i) => (
+                          <li key={i} className="flex justify-between gap-3 py-2">
+                            <span>{l.libelle}{l.quantite > 1 ? ` × ${l.quantite}` : ""}</span>
+                            <span className="shrink-0">{formatPrix((l.prix_unitaire ?? 0) * l.quantite)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-2 text-right font-serif text-2xl text-encre">{formatPrix(Number(c.devis.total))}</p>
+                      <p className="text-right text-or-fonce">
+                        Acompte {c.devis.acompte_pourcent} % : {formatPrix(Math.round(Number(c.devis.total) * c.devis.acompte_pourcent) / 100)}
+                      </p>
+                    </details>
+                  )}
+                  {c.type === "sucre" && ["nouvelle", "devis_envoye"].includes(c.statut) && (
+                    <DemandeAnnulable
+                      id={c.id}
+                      onAnnulee={() => setCommandes((l) => l?.map((x) => (x.id === c.id ? { ...x, statut: "annulee" } : x)) ?? l)}
+                    />
+                  )}
                 </li>
               );
             })}
