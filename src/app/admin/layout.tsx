@@ -13,7 +13,7 @@ export const viewport: Viewport = { themeColor: "#fdfbf8" };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-full bg-ivoire pb-20 sm:pb-10">
+    <div className="min-h-full bg-ivoire pb-24">
       <NavAdmin />
       <EnregistrerServiceWorker />
       <main className="mx-auto max-w-5xl px-4 pt-6">{children}</main>

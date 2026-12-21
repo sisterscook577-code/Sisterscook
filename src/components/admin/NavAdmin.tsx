@@ -16,27 +16,25 @@ export function NavAdmin() {
   if (chemin.startsWith("/admin/connexion")) return null;
   const actif = (h: string) => (h === "/admin" ? chemin === "/admin" || chemin.startsWith("/admin/commande") : chemin.startsWith(h));
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-sable bg-ivoire/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-          <Link href="/admin" className="flex items-center gap-2">
-            <Image src="/logo.jpg" alt="" width={36} height={36} className="size-9 rounded-full" />
-            <span className="font-serif text-lg uppercase tracking-[0.2em] text-taupe">Admin</span>
-          </Link>
-          <nav aria-label="Espace admin" className="hidden gap-6 sm:flex">
-            {LIENS.map((l) => (
-              <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined} className={`text-sm uppercase tracking-[0.14em] ${actif(l.href) ? "text-encre" : "text-doux hover:text-encre"}`}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-          <Link href="/" className="text-xs text-doux hover:text-encre">Voir le site</Link>
-        </div>
-      </header>
-      {/* Barre du bas sur téléphone, comme une appli */}
-      <nav aria-label="Espace admin" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-sable bg-ivoire pb-[env(safe-area-inset-bottom)] sm:hidden">
+    <header className="sticky top-0 z-30 border-b border-sable bg-ivoire/95 backdrop-blur">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
+        <Link href="/admin" className="flex items-center gap-2">
+          <Image src="/logo.jpg" alt="" width={36} height={36} className="size-9 rounded-full" />
+          <span className="font-serif text-lg uppercase tracking-[0.2em] text-taupe">Admin</span>
+        </Link>
+        <nav aria-label="Espace admin" className="hidden gap-6 sm:flex">
+          {LIENS.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined} className={`text-sm uppercase tracking-[0.14em] ${actif(l.href) ? "text-encre" : "text-doux hover:text-encre"}`}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <Link href="/" className="text-xs text-doux hover:text-encre">Voir le site</Link>
+      </div>
+      {/* Onglets en haut sur téléphone : le bas de l'écran est occupé par le badge Netlify */}
+      <nav aria-label="Espace admin" className="grid grid-cols-4 border-t border-sable sm:hidden">
         {LIENS.map((l) => (
-          <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined} className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${actif(l.href) ? "text-encre" : "text-doux"}`}>
+          <Link key={l.href} href={l.href} aria-current={actif(l.href) ? "page" : undefined} className={`flex flex-col items-center gap-0.5 border-b-2 py-2 text-[11px] ${actif(l.href) ? "border-or text-encre" : "border-transparent text-doux"}`}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={l.icone} />
             </svg>
@@ -44,6 +42,6 @@ export function NavAdmin() {
           </Link>
         ))}
       </nav>
-    </>
+    </header>
   );
 }
