@@ -94,8 +94,10 @@ export async function POST(req: Request) {
       },
       total_estime: total,
     });
-    if (error) console.error("Enregistrement de la commande impossible", error);
-    else enregistree = true;
+    if (error) {
+      console.error("Enregistrement de la commande impossible", error);
+      codeErreur = error.code ?? "";
+    } else enregistree = true;
   }
 
   if (envoiConfigure()) {
