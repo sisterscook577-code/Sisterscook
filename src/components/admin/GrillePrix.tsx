@@ -119,7 +119,7 @@ export function GrillePrix() {
       </section>
 
       {message && <p className="text-sm text-taupe" role="status">{message}</p>}
-      <div className="sticky bottom-20 flex justify-end sm:bottom-4">
+      <div className="sticky bottom-20 flex justify-end">
         <button type="button" onClick={enregistrer} disabled={!modifie || envoi} className={`${boutonPlein} shadow-lg`}>
           {envoi ? "Enregistrement…" : modifie ? "Enregistrer la grille" : "Grille à jour"}
         </button>

@@ -84,6 +84,11 @@ alter table public.prix_gateaux enable row level security;
 alter table public.prix_options enable row level security;
 alter table public.abonnements_push enable row level security;
 
+-- Droits du site (clé secrète, côté serveur). Les nouveaux projets Supabase ne les donnent plus automatiquement.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
 -- Stockage privé des photos d'inspiration envoyées par les clients
 insert into storage.buckets (id, name, public)
 values ('inspirations', 'inspirations', false)

@@ -34,7 +34,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-sable py-5 text-center text-xs tracking-wide text-doux">
+      <p className="border-t border-sable pb-20 pt-5 text-center text-xs tracking-wide text-doux">
         © SISTERCOOK · Fait main avec amour
       </p>
     </footer>
