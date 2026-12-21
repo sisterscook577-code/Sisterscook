@@ -1,0 +1,42 @@
+{
+  "nom": "SISTERCOOK",
+  "accroche": "Pâtisserie personnalisée & traiteur, faits main avec amour.",
+  "delaiMinimumJours": 5,
+  "imagesUnivers": {
+    "sucre": "",
+    "sale": ""
+  },
+  "instagram": "https://www.instagram.com/sisterscook",
+  "instagramPseudo": "@sisterscook",
+  "email": "",
+  "telephone": "",
+  "zone": "",
+  "infosCommande": [
+    "Les gâteaux personnalisés sont réalisés sur devis : votre demande est étudiée puis confirmée par nos soins.",
+    "La commande est validée après acceptation du devis et versement d'un acompte.",
+    "Pour le salé, chaque référence se commande à partir de 5 pièces."
+  ],
+  "aPropos": {
+    "titre": "Deux sœurs, une même passion",
+    "intro": "SISTERCOOK, c'est l'histoire de deux sœurs qui ont grandi entre les fouets, les poches à douille et les tables de fête.",
+    "paragraphes": [
+      "Chaque création est imaginée pour vous : un gâteau qui raconte votre événement, des couleurs choisies avec soin, des saveurs généreuses et une finition soignée jusqu'au moindre détail.",
+      "Côté salé, nous préparons des mignardises et pièces apéritives faites maison pour vos buffets, anniversaires, baptêmes et toutes vos réceptions.",
+      "Tout est réalisé à la main, en petites quantités, pour garder ce goût du fait maison et cette attention que l'on porte à chaque commande."
+    ],
+    "valeurs": [
+      {
+        "titre": "Fait main",
+        "texte": "Chaque gâteau et chaque pièce salée sont préparés par nos soins."
+      },
+      {
+        "titre": "Sur mesure",
+        "texte": "Votre thème, vos couleurs, vos saveurs : nous créons à partir de vos envies."
+      },
+      {
+        "titre": "Avec le cœur",
+        "texte": "Nous mettons autant de soin dans le goût que dans la décoration."
+      }
+    ]
+  }
+}

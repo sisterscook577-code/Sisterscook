@@ -1,0 +1,52 @@
+{
+  "categories": [
+    { "id": "layer-cake", "nom": "Layer cakes", "description": "Des étages de génoise moelleuse et de crème, décorés selon vos envies.", "image": "" },
+    { "id": "bento-cake", "nom": "Bento cakes", "description": "Le petit gâteau à offrir ou à partager à deux, servi dans sa boîte.", "image": "" },
+    { "id": "number-cake", "nom": "Number cakes", "description": "Un chiffre ou une lettre en pâte sablée, garni de crème, de fleurs et de gourmandises.", "image": "" },
+    { "id": "cake-design", "nom": "Cake design & gâteaux personnalisés", "description": "Des pièces uniques sculptées et décorées autour de votre thème.", "image": "" },
+    { "id": "mignardises-sucrees", "nom": "Mignardises & pâtisseries sucrées", "description": "Petites douceurs pour compléter votre table ou votre buffet.", "image": "" },
+    { "id": "evenement", "nom": "Créations sur mesure pour vos événements", "description": "Mariage, baptême, baby shower : une table sucrée imaginée pour votre jour.", "image": "" }
+  ],
+  "typesGateau": [
+    { "id": "layer-cake", "nom": "Layer cake" },
+    { "id": "bento-cake", "nom": "Bento cake" },
+    { "id": "number-cake", "nom": "Number cake" },
+    { "id": "cake-design", "nom": "Cake design" },
+    { "id": "autre", "nom": "Autre demande personnalisée" }
+  ],
+  "parts": [4, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50],
+  "saveurs": [
+    "Chocolat / Kinder Bueno",
+    "Chocolat / vanille",
+    "Spéculoos",
+    "Praliné / vanille",
+    "Fruits rouges / vanille",
+    "Fraise / vanille",
+    "Framboise / chocolat blanc",
+    "Passion / mangue / vanille",
+    "Passion / framboise",
+    "Citron / framboise",
+    "Fruits rouges / chocolat blanc",
+    "Framboise / vanille",
+    "Citron",
+    "Café",
+    "Café / chocolat blanc",
+    "Snickers (cacahuète / vanille)"
+  ],
+  "styles": ["Minimaliste", "Élégant", "Chic", "Coloré", "Original", "Thématique", "Autre"],
+  "couleurs": [
+    { "nom": "Blanc", "hex": "#ffffff" },
+    { "nom": "Crème", "hex": "#f4ead9" },
+    { "nom": "Beige", "hex": "#e3d2bd" },
+    { "nom": "Doré", "hex": "#c9a227" },
+    { "nom": "Rose poudré", "hex": "#f1c9cd" },
+    { "nom": "Rose", "hex": "#e98aa0" },
+    { "nom": "Lilas", "hex": "#cbb7e3" },
+    { "nom": "Bleu ciel", "hex": "#b9d6ee" },
+    { "nom": "Vert sauge", "hex": "#b5c4a7" },
+    { "nom": "Pêche", "hex": "#f6c3a1" },
+    { "nom": "Rouge", "hex": "#c8323c" },
+    { "nom": "Noir", "hex": "#222222" }
+  ],
+  "occasions": ["Anniversaire", "Baptême", "Mariage", "Baby shower", "Fête", "Autre"]
+}

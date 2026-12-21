@@ -1,0 +1,15 @@
+{
+  "minimumParReference": 5,
+  "introduction": "Des pièces salées faites maison pour vos buffets, apéritifs et réceptions.",
+  "produits": [
+    { "id": "mini-burger", "nom": "Mini burger", "description": "", "prix": 1.5, "image": "" },
+    { "id": "mini-wraps", "nom": "Mini wraps", "description": "", "prix": 1.5, "image": "" },
+    { "id": "mini-pizza", "nom": "Mini pizza", "description": "", "prix": 1.8, "image": "" },
+    { "id": "mini-hot-dog", "nom": "Mini hot dog", "description": "", "prix": 1.5, "image": "" },
+    { "id": "mini-croissant", "nom": "Mini croissant", "description": "", "prix": 1.5, "image": "" },
+    { "id": "roule-wraps", "nom": "Roulé wraps", "description": "", "prix": 1.5, "image": "" },
+    { "id": "verrine-thon-peche", "nom": "Verrine thon / pêche", "description": "", "prix": 1.5, "image": "" },
+    { "id": "mini-mauricette", "nom": "Mini mauricette", "description": "", "prix": 1.5, "image": "" },
+    { "id": "mini-sandwich", "nom": "Mini sandwich", "description": "", "prix": 1.5, "image": "" }
+  ]
+}
