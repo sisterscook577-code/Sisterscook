@@ -1,6 +1,6 @@
 import { EMAIL_RE, TEL_RE } from "@/lib/demandeGateau";
 import { clientAuth, comptesActifs, estEmailAdmin, ouvrirSession } from "@/lib/session";
-import { base } from "@/lib/supabase";
+import { base, causePanne } from "@/lib/supabase";
 
 type NouveauCompte = { email: string; password: string; email_confirm: true; user_metadata: { nom: string; telephone: string } };
 
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     console.error("inscription", error.status, error.message);
     const deja = /already|exists|registered/i.test(error.message);
     return Response.json(
-      { message: deja ? "Un compte existe déjà avec cette adresse. Connectez-vous." : "Le compte n'a pas pu être créé. Réessayez." },
+      { message: deja ? "Un compte existe déjà avec cette adresse. Connectez-vous." : `Le compte n'a pas pu être créé : ${causePanne(error)}.` },
       { status: deja ? 409 : 500 },
     );
   }

@@ -1,7 +1,7 @@
 import "server-only";
 import { createClient, type Session } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { base, baseConfiguree } from "@/lib/supabase";
+import { base, baseConfiguree, cleBase, urlBase } from "@/lib/supabase";
 
 /**
  * Comptes (clients et administratrice) gérés par Supabase Auth.
@@ -17,7 +17,7 @@ export const comptesActifs = baseConfiguree;
 
 /** Client neuf pour les appels d'authentification (ne partage jamais de session avec base()). */
 export function clientAuth() {
-  return createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  return createClient(urlBase(), cleBase(), {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }
