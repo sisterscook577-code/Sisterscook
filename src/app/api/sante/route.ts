@@ -1,7 +1,16 @@
 import { connection } from "next/server";
 import { BUCKET_PHOTOS, base, baseConfiguree, cleBase, urlBase } from "@/lib/supabase";
 
-const TABLES = ["commandes", "devis", "dates_bloquees", "prix_gateaux", "prix_options", "abonnements_push"];
+/** Colonnes attendues (voir supabase/schema.sql) : une colonne absente apparaît comme une erreur. */
+const TABLES = {
+  commandes:
+    "id,cree_le,type,statut,date_evenement,nom,email,telephone,mode,adresse,details,photos,total_estime,note_interne,client_id",
+  devis: "id,commande_id,cree_le,modifie_le,lignes,total,acompte_pourcent,message,statut,envoye_le",
+  dates_bloquees: "jour,motif",
+  prix_gateaux: "id,type,parts_min,parts_max,prix,remarque",
+  prix_options: "id,libelle,prix,unite,remarque",
+  abonnements_push: "endpoint,abonnement,cree_le",
+};
 
 /** Type de clé, sans jamais la révéler. */
 function typeCle() {
@@ -24,8 +33,8 @@ export async function GET() {
   await connection();
   if (!baseConfiguree()) return Response.json({ configure: false });
   const tables = await Promise.all(
-    TABLES.map(async (t) => {
-      const { error } = await base().from(t).select("*").limit(1);
+    Object.entries(TABLES).map(async ([t, colonnes]) => {
+      const { error } = await base().from(t).select(colonnes).limit(1);
       return [t, error ? `${error.code} ${error.message}` : "ok"];
     }),
   );
