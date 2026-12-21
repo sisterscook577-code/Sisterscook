@@ -3,8 +3,8 @@
   "accroche": "Pâtisserie personnalisée & traiteur, faits main avec amour.",
   "delaiMinimumJours": 5,
   "imagesUnivers": {
-    "sucre": "",
-    "sale": ""
+    "sucre": "/images/photos/layer-cake-rose.jpg",
+    "sale": "/images/photos/buffet-sale.jpg"
   },
   "instagram": "https://www.instagram.com/sisterscook5.7",
   "instagramPseudo": "@sisterscook5.7",
