@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { CommandeSale } from "@/components/panier/CommandeSale";
 import { Etiquette } from "@/components/ui";
-import { envoiConfigure } from "@/lib/envoi";
+import { receptionActive } from "@/lib/reception";
 
 export const metadata: Metadata = {
   title: "Ma commande salée",
@@ -17,7 +17,7 @@ export default function PageCommande() {
         </h1>
       </div>
       <div className="mt-10">
-        <CommandeSale envoiActif={envoiConfigure()} />
+        <CommandeSale envoiActif={receptionActive()} />
       </div>
     </div>
   );

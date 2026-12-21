@@ -1,9 +1,12 @@
 import { SALE, SITE, formatPrix } from "@/lib/contenu";
 import { INFOS_VIDES, dateFr, validerInfos, type InfosCommande } from "@/lib/commandeSale";
 import { echapper, envoiConfigure, envoyerEmail, envoyerRemerciement, tableauHtml } from "@/lib/envoi";
+import { notifierAdmins } from "@/lib/push";
+import { receptionActive } from "@/lib/reception";
+import { base, baseConfiguree, datesBloquees } from "@/lib/supabase";
 
 export async function POST(req: Request) {
-  if (!envoiConfigure()) {
+  if (!receptionActive()) {
     return Response.json({ message: "L'envoi en ligne n'est pas encore activé." }, { status: 503 });
   }
   let corps: { infos?: Partial<InfosCommande>; panier?: { id: string; quantite: number }[] };
@@ -16,6 +19,9 @@ export async function POST(req: Request) {
   const infos: InfosCommande = { ...INFOS_VIDES, ...corps.infos };
   const premiere = Object.values(validerInfos(infos)).find(Boolean);
   if (premiere) return Response.json({ message: premiere }, { status: 400 });
+  if ((await datesBloquees()).includes(infos.date)) {
+    return Response.json({ message: `Le ${dateFr(infos.date)} est complet. Choisissez une autre date.` }, { status: 409 });
+  }
 
   // Les prix sont toujours recalculés ici à partir du menu, jamais repris du navigateur.
   const lignes = (corps.panier ?? [])
@@ -62,16 +68,48 @@ export async function POST(req: Request) {
     ]) +
     `</div>`;
 
-  try {
-    await envoyerEmail({
-      sujet: `Commande salée · ${infos.nom} · ${dateFr(infos.date)} · ${pieces} pièces`,
-      html,
-      repondreA: infos.email,
+  let enregistree = false;
+  let emailEnvoye = false;
+
+  if (baseConfiguree()) {
+    const { error } = await base().from("commandes").insert({
+      type: "sale",
+      date_evenement: infos.date,
+      nom: infos.nom.trim(),
+      email: infos.email.trim(),
+      telephone: infos.telephone.trim(),
+      mode: infos.mode,
+      adresse: infos.mode === "livraison" ? infos.adresse.trim() : null,
+      details: {
+        ...infos,
+        panier: lignes.map((l) => ({ id: l.produit.id, nom: l.produit.nom, quantite: l.quantite, prix: l.produit.prix })),
+        totalComplet,
+      },
+      total_estime: total,
     });
-  } catch (err) {
-    console.error(err);
+    if (error) console.error("Enregistrement de la commande impossible", error);
+    else enregistree = true;
+  }
+
+  if (envoiConfigure()) {
+    try {
+      await envoyerEmail({
+        sujet: `Commande salée · ${infos.nom} · ${dateFr(infos.date)} · ${pieces} pièces`,
+        html,
+        repondreA: infos.email,
+      });
+      emailEnvoye = true;
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  if (!enregistree && !emailEnvoye) {
     return Response.json({ message: "L'envoi n'a pas abouti." }, { status: 502 });
   }
+
+  await notifierAdmins("Nouvelle commande salée", `${infos.nom} · ${dateFr(infos.date)} · ${pieces} pièces`).catch(console.error);
+
   const remerciement = await envoyerRemerciement({
     a: infos.email,
     prenom: infos.nom.trim().split(/\s+/)[0],

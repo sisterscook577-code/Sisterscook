@@ -26,6 +26,14 @@ Tout le contenu est dans `src/content/` :
 Les photos se déposent dans `public/images/uploads/` puis on renseigne leur chemin (`/images/uploads/nom.jpg`) dans le JSON.
 Tant qu'une photo n'est pas renseignée, un emplacement élégant au logo s'affiche à la place.
 
+## Mise en route, admin et réception des commandes
+
+**Tout est expliqué pas à pas dans [docs/GUIDE-MISE-EN-ROUTE.md](docs/GUIDE-MISE-EN-ROUTE.md)** : base de données
+(`supabase/schema.sql`), e-mails, clés (`npm run cles`), variables à coller chez l'hébergeur, espace admin `/admin`
+(commandes, calendrier et dates bloquées, grille de prix, devis validés avant envoi, notifications sur le téléphone).
+
+Les commandes sont enregistrées dans Supabase si la base est configurée, et/ou envoyées par e-mail si Resend l'est.
+
 ## Réception des demandes par e-mail
 
 Les demandes (gâteau avec photos jointes, commande salée, contact) sont envoyées par e-mail via [Resend](https://resend.com).

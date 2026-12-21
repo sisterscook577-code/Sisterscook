@@ -7,6 +7,7 @@ import { INFOS_VIDES, TYPES_EVENEMENT, dateFr, validerInfos, type InfosCommande 
 import { boutonContour, boutonPlein } from "@/components/ui";
 import { MESSAGE_DELAI } from "@/lib/dates";
 import { useDateMinimum } from "@/lib/useDateMinimum";
+import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "@/components/formulaire/champs";
 import { Photo } from "@/components/Photo";
 import { MINIMUM, usePanier } from "./PanierContext";
@@ -25,6 +26,12 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
   const [mailEnvoye, setMailEnvoye] = useState(false);
   const haut = useRef<HTMLDivElement>(null);
   const dateMin = useDateMinimum();
+  const bloquees = useDatesBloquees();
+  const validerTout = (x: InfosCommande) => {
+    const e = validerInfos(x);
+    if (!e.date && bloquees.includes(x.date)) e.date = messageDateComplete(x.date);
+    return e;
+  };
 
   useEffect(() => {
     try {
@@ -41,11 +48,11 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
     setInfos((x) => ({ ...x, [k]: v }));
     if (erreurs[k]) setErreurs((e) => ({ ...e, [k]: undefined }));
   }
-  const verifier = (k: keyof InfosCommande) => setErreurs((e) => ({ ...e, [k]: validerInfos(infos)[k] }));
+  const verifier = (k: keyof InfosCommande) => setErreurs((e) => ({ ...e, [k]: validerTout(infos)[k] }));
 
   function allerAuRecap(ev: FormEvent) {
     ev.preventDefault();
-    const e = validerInfos(infos);
+    const e = validerTout(infos);
     setErreurs(e);
     if (Object.values(e).some(Boolean)) {
       requestAnimationFrame(() => document.querySelector<HTMLElement>("[role=alert]")?.scrollIntoView({ block: "center" }));

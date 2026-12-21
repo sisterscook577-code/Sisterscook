@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Allura, Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { PanierProvider } from "@/components/panier/PanierContext";
 
 const cormorant = Cormorant_Garamond({
@@ -45,9 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col font-sans text-[16px] font-light leading-relaxed sm:text-[17px]">
         <PanierProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          {children}
         </PanierProvider>
       </body>
     </html>
