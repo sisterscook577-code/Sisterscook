@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   }
   try {
     await envoyerEmail({
-      sujet: `Message de ${nom} · site SISTERCOOK`,
+      sujet: `Message de ${nom} · site Sisterscook`,
       repondreA: email,
       html: tableauHtml("Nouveau message", [
         ["Nom", nom],

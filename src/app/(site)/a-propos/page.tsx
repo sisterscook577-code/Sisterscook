@@ -6,7 +6,7 @@ import { SITE } from "@/lib/contenu";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description: "SISTERCOOK : deux sœurs passionnées de pâtisseries personnalisées et de traiteur fait maison.",
+  description: "Sisterscook : deux sœurs passionnées de pâtisseries personnalisées et de traiteur fait maison.",
 };
 
 export default function PageAPropos() {
@@ -14,7 +14,7 @@ export default function PageAPropos() {
   return (
     <>
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-12 sm:px-6 sm:pt-16 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-        <Image src="/logo.jpg" alt="Logo SISTERCOOK" width={1254} height={1254} className="mx-auto h-auto w-64 sm:w-80 md:w-full" />
+        <Image src="/logo.jpg" alt="Logo Sisterscook" width={1254} height={1254} className="mx-auto h-auto w-64 sm:w-80 md:w-full" />
         <div>
           <Etiquette className="md:justify-start">À propos</Etiquette>
           <h1 className="mt-5 font-serif text-5xl font-medium leading-tight text-encre sm:text-6xl">{a.titre}</h1>

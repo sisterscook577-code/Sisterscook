@@ -7,7 +7,7 @@ import { envoiConfigure } from "@/lib/envoi";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contactez SISTERCOOK pour une commande de gâteau personnalisé ou de traiteur salé.",
+  description: "Contactez Sisterscook pour une commande de gâteau personnalisé ou de traiteur salé.",
 };
 
 export default function PageContact() {

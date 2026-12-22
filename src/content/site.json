@@ -1,5 +1,5 @@
 {
-  "nom": "SISTERCOOK",
+  "nom": "Sisterscook",
   "accroche": "Pâtisseries personnalisées & traiteur, faits main avec amour.",
   "delaiMinimumJours": 5,
   "imagesUnivers": {
@@ -18,7 +18,7 @@
   ],
   "aPropos": {
     "titre": "Deux sœurs, une même passion",
-    "intro": "SISTERCOOK, c'est l'histoire de deux sœurs qui ont grandi entre les fouets, les poches à douille et les tables de fête.",
+    "intro": "Sisterscook, c'est l'histoire de deux sœurs qui ont grandi entre les fouets, les poches à douille et les tables de fête.",
     "paragraphes": [
       "Chaque création est imaginée pour vous : un gâteau qui raconte votre événement, des couleurs choisies avec soin, des saveurs généreuses et une finition soignée jusqu'au moindre détail.",
       "Côté salé, nous préparons des mignardises et pièces apéritives faites maison pour vos buffets, anniversaires, baptêmes et toutes vos réceptions.",
@@ -41,11 +41,11 @@
   },
   "acomptePourcentage": 50,
   "emailClient": {
-    "sujetGateau": "Merci pour votre demande de gâteau · SISTERCOOK",
-    "sujetSale": "Merci pour votre commande · SISTERCOOK",
+    "sujetGateau": "Merci pour votre demande de gâteau · Sisterscook",
+    "sujetSale": "Merci pour votre commande · Sisterscook",
     "introGateau": "Merci pour votre demande de gâteau personnalisé ! Nous l'étudions avec attention et revenons vers vous très vite avec un devis.",
     "introSale": "Merci pour votre commande traiteur salé ! Nous revenons vers vous très vite pour la confirmer.",
     "acompte": "Pour valider définitivement votre commande, un acompte de 50 % du montant total vous sera demandé. Nous vous indiquerons les modalités de règlement lors de la confirmation.",
-    "signature": "À très vite,\nLes sœurs SISTERCOOK"
+    "signature": "À très vite,\nLes sœurs Sisterscook"
   }
 }

@@ -1,6 +1,6 @@
-# SISTERCOOK
+# Sisterscook
 
-Site de la marque SISTERCOOK : pâtisseries personnalisées et traiteur salé.
+Site de la marque Sisterscook : pâtisseries personnalisées et traiteur salé.
 Next.js 16 + Tailwind CSS 4, prêt à déployer sur Netlify ou Vercel.
 
 ## Pages
@@ -43,7 +43,7 @@ Les demandes (gâteau avec photos jointes, commande salée, contact) sont envoy�
 | --- | --- |
 | `RESEND_API_KEY` | clé API Resend |
 | `COMMANDES_EMAIL` | adresse(s) qui reçoivent les demandes (séparées par des virgules) |
-| `EXPEDITEUR_EMAIL` | facultatif : expéditeur sur un domaine vérifié, ex. `SISTERCOOK <commandes@votredomaine.fr>` |
+| `EXPEDITEUR_EMAIL` | facultatif : expéditeur sur un domaine vérifié, ex. `Sisterscook <commandes@votredomaine.fr>` |
 
 **E-mail de remerciement au client** : à chaque demande, le client reçoit un e-mail de remerciement qui rappelle l'acompte de 50 %
 (textes modifiables dans `site.json` → `emailClient`). Resend n'autorise l'envoi vers les clients qu'avec un domaine vérifié :
@@ -53,7 +53,7 @@ l'envoi de ce mail que s'il est vraiment parti.
 Tant que ces variables ne sont pas renseignées, le site l'indique clairement aux clients et leur propose
 de copier leur demande pour l'envoyer sur Instagram : aucun formulaire ne fait croire qu'il a envoyé quelque chose.
 
-Aucun paiement en ligne : ce sont des demandes de commande, confirmées ensuite par SISTERCOOK.
+Aucun paiement en ligne : ce sont des demandes de commande, confirmées ensuite par Sisterscook.
 
 ## Développement
 

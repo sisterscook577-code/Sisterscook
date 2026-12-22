@@ -6,7 +6,7 @@ export const boutonPlein =
 export const boutonContour =
   "inline-flex items-center justify-center gap-2 rounded-full border border-taupe/40 px-7 py-3.5 text-sm font-normal uppercase tracking-[0.16em] text-taupe transition-colors hover:border-taupe hover:bg-creme focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-or";
 
-/** Petit titre en capitales encadré de filets, comme sur les menus SISTERCOOK. */
+/** Petit titre en capitales encadré de filets, comme sur les menus Sisterscook. */
 export function Etiquette({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`flex items-center justify-center gap-4 ${className}`}>

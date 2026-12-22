@@ -4,7 +4,7 @@
  *  - RESEND_API_KEY      : clé API Resend
  *  - COMMANDES_EMAIL     : adresse qui reçoit les demandes
  *  - EXPEDITEUR_EMAIL    : (facultatif) adresse d'envoi vérifiée sur Resend,
- *                          par défaut "SISTERCOOK <onboarding@resend.dev>"
+ *                          par défaut "Sisterscook <onboarding@resend.dev>"
  */
 export function envoiConfigure() {
   return Boolean(process.env.RESEND_API_KEY && process.env.COMMANDES_EMAIL);
@@ -35,7 +35,7 @@ export async function envoyerEmail(opts: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      from: process.env.EXPEDITEUR_EMAIL || "SISTERCOOK <onboarding@resend.dev>",
+      from: process.env.EXPEDITEUR_EMAIL || "Sisterscook <onboarding@resend.dev>",
       to: opts.a ? [opts.a] : process.env.COMMANDES_EMAIL!.split(",").map((s) => s.trim()),
       reply_to: opts.repondreA || undefined,
       subject: opts.sujet,
@@ -83,7 +83,7 @@ export async function envoyerRemerciement(opts: {
   const para = (t: string) => `<p style="margin:0 0 14px;line-height:1.6;white-space:pre-line">${echapper(t)}</p>`;
   const html =
     `<div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;color:#3b302c;padding:24px">` +
-    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;color:#5a4c47;text-align:center">SISTERCOOK</p>` +
+    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;color:#5a4c47;text-align:center">Sisterscook</p>` +
     para(`Bonjour ${opts.prenom},`) +
     para(opts.intro) +
     `<p style="margin:0 0 14px;line-height:1.6;background:#f7f1ea;border-left:3px solid #b4955e;padding:12px 16px">${echapper(opts.acompte)}</p>` +

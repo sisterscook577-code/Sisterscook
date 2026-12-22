@@ -95,7 +95,7 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
 
   async function copier() {
     const texte = [
-      "Commande traiteur salé SISTERCOOK",
+      "Commande traiteur salé Sisterscook",
       "",
       ...lignes.map((l) => `- ${l.produit.nom} × ${l.quantite}`),
       totalComplet ? `Total estimé : ${formatPrix(total)}` : "",

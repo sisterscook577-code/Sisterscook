@@ -1,7 +1,7 @@
 {
-  "name": "SISTERCOOK Admin",
-  "short_name": "SISTERCOOK",
-  "description": "Commandes, devis et calendrier SISTERCOOK",
+  "name": "Sisterscook Admin",
+  "short_name": "Sisterscook",
+  "description": "Commandes, devis et calendrier Sisterscook",
   "start_url": "/admin",
   "scope": "/",
   "display": "standalone",

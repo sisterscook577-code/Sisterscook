@@ -3,10 +3,10 @@ import { NavAdmin } from "@/components/admin/NavAdmin";
 import { EnregistrerServiceWorker } from "@/components/admin/EnregistrerServiceWorker";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Admin SISTERCOOK" },
+  title: { default: "Admin", template: "%s · Admin Sisterscook" },
   robots: { index: false, follow: false },
   manifest: "/admin.webmanifest",
-  appleWebApp: { capable: true, title: "SISTERCOOK", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Sisterscook", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { themeColor: "#fdfbf8" };

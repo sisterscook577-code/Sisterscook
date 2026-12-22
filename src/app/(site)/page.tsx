@@ -11,7 +11,7 @@ const UNIVERS = [
     texte: "Gâteaux personnalisés, cake design et créations gourmandes.",
     action: "Découvrir & personnaliser",
     image: SITE.imagesUnivers.sucre,
-    alt: "Gâteau personnalisé SISTERCOOK",
+    alt: "Gâteau personnalisé Sisterscook",
   },
   {
     href: "/sale",
@@ -19,7 +19,7 @@ const UNIVERS = [
     texte: "Mignardises salées, pièces apéritives et buffets.",
     action: "Voir le menu & commander",
     image: SITE.imagesUnivers.sale,
-    alt: "Buffet salé SISTERCOOK",
+    alt: "Buffet salé Sisterscook",
   },
 ];
 
@@ -31,13 +31,13 @@ export default function Accueil() {
       <section className="mx-auto max-w-6xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pt-14">
         <Image
           src="/logo.jpg"
-          alt="SISTERCOOK, logo : deux sœurs de dos avec un fouet et une poche à douille"
+          alt="Sisterscook, logo : deux sœurs de dos avec un fouet et une poche à douille"
           width={1254}
           height={1254}
           priority
           className="apparition mx-auto h-auto w-52 sm:w-64"
         />
-        <h1 className="sr-only">SISTERCOOK, pâtisseries personnalisées et traiteur</h1>
+        <h1 className="sr-only">Sisterscook, pâtisseries personnalisées et traiteur</h1>
         <p className="apparition mx-auto mt-6 max-w-xl font-serif text-2xl italic leading-snug text-taupe [animation-delay:120ms] sm:text-3xl">
           {SITE.accroche}
         </p>

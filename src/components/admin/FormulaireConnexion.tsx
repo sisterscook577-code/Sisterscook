@@ -38,7 +38,7 @@ export function FormulaireConnexion() {
 
   return (
     <form onSubmit={valider} className="space-y-5 rounded-[2rem] border border-sable bg-white p-6 text-center">
-      <Image src="/logo.jpg" alt="SISTERCOOK" width={96} height={96} className="mx-auto size-24 rounded-full" priority />
+      <Image src="/logo.jpg" alt="Sisterscook" width={96} height={96} className="mx-auto size-24 rounded-full" priority />
       <h1 className="font-serif text-3xl text-encre">Espace admin</h1>
       <div className="text-left">
         <label htmlFor="email" className="mb-1.5 block text-sm text-taupe">E-mail</label>
