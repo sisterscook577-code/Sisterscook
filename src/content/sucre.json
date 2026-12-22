@@ -16,7 +16,7 @@
       "id": "number-cake",
       "nom": "Number cakes",
       "description": "Un chiffre en pâte sablée, garni de crème, de fleurs et de gourmandises.",
-      "image": "/images/photos/cake-design-mario.jpg"
+      "image": "/images/photos/number-cakes-trio.jpg"
     },
     {
       "id": "letter-cake",
@@ -34,7 +34,7 @@
       "id": "cake-design",
       "nom": "Cake design & gâteaux personnalisés",
       "description": "Des pièces uniques sculptées et décorées autour de votre thème.",
-      "image": "/images/photos/number-cakes-trio.jpg"
+      "image": "/images/photos/cake-design-mario.jpg"
     },
     {
       "id": "mignardises-sucrees",
