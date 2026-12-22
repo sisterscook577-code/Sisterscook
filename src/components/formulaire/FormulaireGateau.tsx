@@ -146,7 +146,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
 
   async function copierDemande() {
     const texte =
-      "Demande de gâteau personnalisé SISTERCOOK\n\n" +
+      "Demande de gâteau personnalisé Sisterscook\n\n" +
       resume(d)
         .map(([k, v]) => `${k} : ${v}`)
         .join("\n") +

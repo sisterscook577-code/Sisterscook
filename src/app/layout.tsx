@@ -24,8 +24,8 @@ const allura = Allura({
 
 export const metadata: Metadata = {
   title: {
-    default: "SISTERCOOK · Pâtisseries personnalisées & traiteur",
-    template: "%s · SISTERCOOK",
+    default: "Sisterscook · Pâtisseries personnalisées & traiteur",
+    template: "%s · Sisterscook",
   },
   description:
     "Gâteaux personnalisés, cake design, bento cakes, number cakes et traiteur salé faits maison. Composez votre commande en ligne.",

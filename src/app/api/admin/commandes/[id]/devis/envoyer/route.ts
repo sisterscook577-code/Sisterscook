@@ -43,7 +43,7 @@ export async function POST(_req: Request, ctx: RouteContext<"/api/admin/commande
     try {
       await envoyerEmail({
         a: commande.email,
-        sujet: `Votre devis SISTERCOOK · gâteau du ${dateFr(commande.date_evenement)}`,
+        sujet: `Votre devis Sisterscook · gâteau du ${dateFr(commande.date_evenement)}`,
         html: htmlDevis({
           prenom: commande.nom.split(/\s+/)[0],
           dateEvenement: commande.date_evenement,

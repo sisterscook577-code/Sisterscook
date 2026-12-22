@@ -31,10 +31,10 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-sable/80 bg-ivoire/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOuvert(false)} aria-label="SISTERCOOK, accueil">
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOuvert(false)} aria-label="Sisterscook, accueil">
           <Image src="/logo.jpg" alt="" width={56} height={56} priority className="size-11 rounded-full sm:size-14" />
-          <span className="hidden font-serif text-xl font-medium uppercase tracking-[0.22em] text-taupe min-[400px]:inline sm:text-2xl">
-            Sistercook
+          <span className="hidden font-serif text-xl font-medium tracking-[0.08em] text-taupe min-[400px]:inline sm:text-2xl">
+            Sisterscook
           </span>
         </Link>
 

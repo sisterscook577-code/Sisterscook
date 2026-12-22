@@ -56,7 +56,7 @@ export async function POST(req: Request) {
 
   const html =
     `<div style="max-width:640px;margin:auto;font-family:Arial,sans-serif;color:#3b302c">` +
-    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:3px;color:#5a4c47">SISTERCOOK</p>` +
+    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:3px;color:#5a4c47">Sisterscook</p>` +
     `<p>Nouvelle commande traiteur salé.</p>` +
     `<h2 style="font-family:Georgia,serif;font-weight:normal;border-bottom:1px solid #e5d8c3;padding-bottom:6px">Panier</h2>` +
     `<table style="border-collapse:collapse;font-size:14px;width:100%"><tr style="color:#8a7a72"><td>Produit</td><td style="text-align:right;padding:0 12px">Pièces</td><td style="text-align:right">Montant</td></tr>${lignesHtml}` +

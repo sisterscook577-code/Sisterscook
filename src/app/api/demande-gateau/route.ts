@@ -97,7 +97,7 @@ export async function POST(req: Request) {
     const piecesJointes: PieceJointe[] = contenus.map((c) => ({ filename: c.nom, content: c.octets.toString("base64") }));
     const html =
       `<div style="max-width:640px;margin:auto;font-family:Arial,sans-serif;color:#3b302c">` +
-      `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:3px;color:#5a4c47">SISTERCOOK</p>` +
+      `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:3px;color:#5a4c47">Sisterscook</p>` +
       `<p>Nouvelle demande de gâteau personnalisé (devis à établir).</p>` +
       tableauHtml("Demande", resume(d)) +
       `<p style="margin-top:20px;color:#8a7a72">${piecesJointes.length} photo(s) d'inspiration en pièce jointe.</p></div>`;

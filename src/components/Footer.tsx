@@ -9,7 +9,7 @@ export function Footer() {
         <div className="flex items-start gap-4">
           <Image src="/logo.jpg" alt="" width={72} height={72} className="size-16 rounded-full" />
           <div>
-            <p className="font-serif text-2xl uppercase tracking-[0.2em] text-taupe">Sistercook</p>
+            <p className="font-serif text-2xl tracking-[0.08em] text-taupe">Sisterscook</p>
             <p className="mt-1 text-sm text-doux">{SITE.accroche}</p>
           </div>
         </div>
@@ -35,7 +35,7 @@ export function Footer() {
         </div>
       </div>
       <p className="border-t border-sable pb-20 pt-5 text-center text-xs tracking-wide text-doux">
-        © SISTERCOOK · Fait main avec amour
+        © Sisterscook · Fait main avec amour
       </p>
     </footer>
   );

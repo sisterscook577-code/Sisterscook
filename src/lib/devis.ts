@@ -57,7 +57,7 @@ export function htmlDevis(opts: {
     .join("");
   return (
     `<div style="max-width:600px;margin:auto;font-family:Arial,sans-serif;color:#3b302c;padding:24px">` +
-    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;color:#5a4c47;text-align:center">SISTERCOOK</p>` +
+    `<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;color:#5a4c47;text-align:center">Sisterscook</p>` +
     `<p>Bonjour ${esc(opts.prenom)},</p>` +
     `<p>Voici votre devis pour votre gâteau du <strong>${esc(dateFr(opts.dateEvenement))}</strong>.</p>` +
     (opts.message ? `<p style="white-space:pre-line">${esc(opts.message)}</p>` : "") +

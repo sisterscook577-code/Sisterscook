@@ -1,9 +1,9 @@
-/* Service worker de l'espace admin SISTERCOOK : notifications de nouvelles commandes. */
+/* Service worker de l'espace admin Sisterscook : notifications de nouvelles commandes. */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
 self.addEventListener("push", (event) => {
-  let d = { titre: "SISTERCOOK", corps: "Nouvelle commande", url: "/admin" };
+  let d = { titre: "Sisterscook", corps: "Nouvelle commande", url: "/admin" };
   try {
     d = { ...d, ...event.data.json() };
   } catch {}

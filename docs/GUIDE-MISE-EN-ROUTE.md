@@ -1,4 +1,4 @@
-# Mettre le site SISTERCOOK en route (au nom de la propriétaire)
+# Mettre le site Sisterscook en route (au nom de la propriétaire)
 
 Tous les comptes ci-dessous sont créés **avec l'adresse e-mail de la propriétaire**.
 Le démarrage express prend environ 15 minutes ; tout activer, environ 45 minutes. Rien n'est à coder : on crée des comptes, on copie des clés, on les colle.
@@ -64,7 +64,7 @@ Le reste de ce guide sert à tout activer (notifications, e-mails, devis envoyé
 2. **API Keys** → « Create API Key » (permission « Sending access ») → copier la clé (commence par `re_`) → `RESEND_API_KEY`.
 3. **Pour écrire aux clients** (remerciement + devis), Resend exige un nom de domaine à soi (ex. `sisterscook.fr`, environ 10 € par an).
    - **Domains** → « Add domain » → suivre les instructions (ajouter 3 ou 4 lignes chez le vendeur du domaine).
-   - Une fois le domaine « Verified » : `EXPEDITEUR_EMAIL=SISTERCOOK <commandes@sisterscook.fr>`
+   - Une fois le domaine « Verified » : `EXPEDITEUR_EMAIL=Sisterscook <commandes@sisterscook.fr>`
 4. **Sans domaine** : laisser `EXPEDITEUR_EMAIL` vide. Les commandes arrivent quand même (base + notification + copie par e-mail), mais aucun e-mail ne part vers les clients. Dans ce cas `COMMANDES_EMAIL` doit être **exactement l'adresse du compte Resend**.
 
 ---
@@ -97,7 +97,7 @@ Chez Netlify : projet → **Project configuration** → **Environment variables*
 | `ADMIN_EMAIL` | l'adresse de l'administratrice (reconnue automatiquement ; plusieurs adresses possibles, séparées par des virgules) | oui |
 | `RESEND_API_KEY` | clé de l'étape 2 | pour les e-mails |
 | `COMMANDES_EMAIL` | adresse qui reçoit une copie de chaque commande | pour les e-mails |
-| `EXPEDITEUR_EMAIL` | ex. `SISTERCOOK <commandes@sisterscook.fr>` (domaine vérifié) | pour écrire aux clients |
+| `EXPEDITEUR_EMAIL` | ex. `Sisterscook <commandes@sisterscook.fr>` (domaine vérifié) | pour écrire aux clients |
 
 Puis **Deploys** → **Trigger deploy** (chez Vercel : **Deployments** → trois points → **Redeploy**), pour que les variables soient prises en compte.
 

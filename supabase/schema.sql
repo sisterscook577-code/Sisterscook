@@ -1,5 +1,5 @@
 -- =====================================================================
--- SISTERCOOK : base de données de l'espace administrateur
+-- Sisterscook : base de données de l'espace administrateur
 -- À coller UNE fois dans Supabase → SQL Editor → New query → Run.
 -- Le site y accède uniquement côté serveur avec la clé « service_role » :
 -- aucune donnée n'est lisible depuis le navigateur d'un visiteur.
