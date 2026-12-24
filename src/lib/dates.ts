@@ -22,6 +22,12 @@ export function dateFr(isoDate: string) {
   return `${j}/${m}/${a}`;
 }
 
+/** « samedi 9 janvier 2027 » */
+export function dateLongue(isoDate: string) {
+  const [a, m, j] = isoDate.split("-").map(Number);
+  return new Date(a, m - 1, j).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+
 export const MESSAGE_DELAI = `Les commandes se font au moins ${DELAI_MINIMUM} jours avant l'événement.`;
 
 export function erreurDate(valeur: string): string | undefined {

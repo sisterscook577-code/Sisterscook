@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { usePanier } from "@/components/panier/PanierContext";
 
 const LIENS = [
+  { href: "/reserver", label: "Réserver" },
   { href: "/sucre", label: "Sucré" },
   { href: "/sale", label: "Salé" },
   { href: "/galerie", label: "Galerie" },
@@ -39,7 +40,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Navigation principale" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+          <ul className="flex items-center gap-6 xl:gap-9">
             {LIENS.map((l) => (
               <li key={l.href}>
                 <Link
@@ -102,7 +103,7 @@ export function Header() {
         <nav
           id="menu-mobile"
           aria-label="Navigation mobile"
-          className="apparition fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col bg-ivoire px-6 pb-10 pt-6 sm:top-20 lg:hidden"
+          className="apparition fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col gap-6 overflow-y-auto bg-ivoire px-6 pb-24 pt-2 sm:top-20 sm:h-[calc(100dvh-5rem)] lg:hidden"
         >
           <ul className="flex flex-col">
             <li>
@@ -126,7 +127,7 @@ export function Header() {
           <Link
             href="/sucre/personnaliser"
             onClick={() => setOuvert(false)}
-            className="mt-auto rounded-full bg-taupe py-4 text-center text-sm uppercase tracking-[0.16em] text-ivoire"
+            className="mt-auto shrink-0 rounded-full bg-taupe py-4 text-center text-sm uppercase tracking-[0.16em] text-ivoire"
           >
             Personnaliser mon gâteau
           </Link>
