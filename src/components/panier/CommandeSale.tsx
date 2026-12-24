@@ -6,11 +6,11 @@ import { SITE, formatPrix } from "@/lib/contenu";
 import { INFOS_VIDES, TYPES_EVENEMENT, dateFr, validerInfos, type InfosCommande } from "@/lib/commandeSale";
 import { boutonContour, boutonPlein } from "@/components/ui";
 import { MESSAGE_DELAI } from "@/lib/dates";
-import { useDateMinimum } from "@/lib/useDateMinimum";
 import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "@/components/formulaire/champs";
 import { BlocCompte, doitSeConnecter } from "@/components/compte/BlocCompte";
 import { useCompte } from "@/components/compte/useCompte";
+import { CalendrierDates } from "@/components/CalendrierDates";
 import { Photo } from "@/components/Photo";
 import { MINIMUM, usePanier } from "./PanierContext";
 import { Quantite } from "./Quantite";
@@ -31,7 +31,6 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
   );
   const bloqueParCompte = doitSeConnecter(compte);
   const haut = useRef<HTMLDivElement>(null);
-  const dateMin = useDateMinimum();
   const bloquees = useDatesBloquees();
   const validerTout = (x: InfosCommande) => {
     const e = validerInfos(x);
@@ -204,14 +203,12 @@ export function CommandeSale({ envoiActif }: { envoiActif: boolean }) {
         <form onSubmit={allerAuRecap} noValidate className="rounded-[2rem] border border-sable bg-ivoire p-5 sm:p-8">
           <h2 className="font-serif text-3xl font-medium text-encre">Mes informations</h2>
           <div className="mt-6 space-y-6">
-            <div className="grid gap-6 sm:grid-cols-2">
-              <Champ id="date" label="Date de l'événement" requis aide={MESSAGE_DELAI} erreur={erreurs.date}>
-                <input id="date" type="date" min={dateMin} className={classeChamp(erreurs.date)} value={infos.date} onChange={(e) => maj("date", e.target.value)} onBlur={() => verifier("date")} aria-invalid={!!erreurs.date} />
-              </Champ>
-              <Champ id="personnes" label="Nombre de personnes" requis erreur={erreurs.personnes}>
-                <input id="personnes" type="text" inputMode="numeric" className={classeChamp(erreurs.personnes)} value={infos.personnes} onChange={(e) => maj("personnes", e.target.value.replace(/\D/g, ""))} onBlur={() => verifier("personnes")} aria-invalid={!!erreurs.personnes} />
-              </Champ>
-            </div>
+            <Champ id="date" label="Date de l'événement" requis aide={MESSAGE_DELAI} erreur={erreurs.date}>
+              <CalendrierDates id="date" valeur={infos.date} onChange={(v) => maj("date", v)} bloquees={bloquees} erreur={erreurs.date} />
+            </Champ>
+            <Champ id="personnes" label="Nombre de personnes" requis erreur={erreurs.personnes}>
+              <input id="personnes" type="text" inputMode="numeric" className={classeChamp(erreurs.personnes)} value={infos.personnes} onChange={(e) => maj("personnes", e.target.value.replace(/\D/g, ""))} onBlur={() => verifier("personnes")} aria-invalid={!!erreurs.personnes} />
+            </Champ>
             <Champ id="evenement" label="Type d'événement" requis erreur={erreurs.evenement}>
               <select id="evenement" className={classeChamp(erreurs.evenement)} value={infos.evenement} onChange={(e) => maj("evenement", e.target.value)} onBlur={() => verifier("evenement")} aria-invalid={!!erreurs.evenement}>
                 <option value="">Choisir…</option>

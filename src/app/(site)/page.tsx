@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Photo } from "@/components/Photo";
-import { Etiquette, TitreSection, boutonContour } from "@/components/ui";
+import { Etiquette, TitreSection, boutonContour, boutonPlein } from "@/components/ui";
 import { GALERIE, SITE } from "@/lib/contenu";
 
 const UNIVERS = [
@@ -41,7 +41,10 @@ export default function Accueil() {
         <p className="apparition mx-auto mt-6 max-w-xl font-serif text-2xl italic leading-snug text-taupe [animation-delay:120ms] sm:text-3xl">
           {SITE.accroche}
         </p>
-        <Etiquette className="apparition mt-8 [animation-delay:200ms]">Choisissez votre univers</Etiquette>
+        <Link href="/reserver" className={`${boutonPlein} apparition mt-7 [animation-delay:160ms]`}>
+          Réserver une date
+        </Link>
+        <Etiquette className="apparition mt-10 [animation-delay:200ms]">Choisissez votre univers</Etiquette>
       </section>
 
       <section aria-label="Nos deux univers" className="mx-auto grid max-w-6xl gap-4 px-4 sm:grid-cols-2 sm:gap-6 sm:px-6">

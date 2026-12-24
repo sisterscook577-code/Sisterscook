@@ -6,9 +6,9 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SITE, SUCRE } from "@/lib/contenu";
 import { compresserPhoto } from "@/lib/photos";
 import { boutonContour, boutonPlein } from "@/components/ui";
-import { MESSAGE_DELAI } from "@/lib/dates";
-import { useDateMinimum } from "@/lib/useDateMinimum";
+import { MESSAGE_DELAI, dateLongue, erreurDate } from "@/lib/dates";
 import { messageDateComplete, useDatesBloquees } from "@/lib/useDatesBloquees";
+import { CalendrierDates } from "@/components/CalendrierDates";
 import { AvisEnvoiInactif, Champ, Choix, classeChamp } from "./champs";
 import { BlocCompte, doitSeConnecter } from "@/components/compte/BlocCompte";
 import { useCompte } from "@/components/compte/useCompte";
@@ -18,17 +18,19 @@ const CLE_BROUILLON = "sistercook-brouillon-gateau";
 
 export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   const params = useSearchParams();
-  const dateMin = useDateMinimum();
   const bloquees = useDatesBloquees();
   const validerEtape = (i: number, x: DemandeGateau): Erreurs => {
     const e = valider(i, x);
     if (i === 4 && !e.date && bloquees.includes(x.date)) e.date = messageDateComplete(x.date);
     return e;
   };
+  // Date choisie sur la page « Réserver ».
+  const dateUrl = params.get("date") ?? "";
+  const dateReservee = erreurDate(dateUrl) ? "" : dateUrl;
   const [etape, setEtape] = useState(0);
   const [d, setD] = useState<DemandeGateau>(() => {
     const t = params.get("type");
-    return { ...VIDE, type: SUCRE.typesGateau.some((x) => x.id === t) ? (t as string) : "" };
+    return { ...VIDE, type: SUCRE.typesGateau.some((x) => x.id === t) ? (t as string) : "", date: dateReservee };
   });
   const [photos, setPhotos] = useState<{ fichier: File; url: string }[]>([]);
   const [erreurs, setErreurs] = useState<Erreurs>({});
@@ -51,10 +53,15 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
       if (b) {
         const lu = JSON.parse(b) as Partial<DemandeGateau>;
         // eslint-disable-next-line react-hooks/set-state-in-effect -- restauration unique du brouillon
-        setD((x) => ({ ...x, ...lu, type: x.type || lu.type || "" }));
+        setD((x) => ({ ...x, ...lu, type: x.type || lu.type || "", date: x.date || lu.date || "" }));
       }
     } catch {}
   }, []);
+  // La page reste en mémoire entre deux visites : on suit la dernière date réservée.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronisation avec l'adresse
+    if (dateReservee) setD((x) => ({ ...x, date: dateReservee }));
+  }, [dateReservee]);
   useEffect(() => {
     if (statut !== "ok") sessionStorage.setItem(CLE_BROUILLON, JSON.stringify(d));
   }, [d, statut]);
@@ -73,6 +80,12 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
   function maj<K extends keyof DemandeGateau>(cle: K, valeur: DemandeGateau[K]) {
     setD((x) => ({ ...x, [cle]: valeur }));
     if (erreurs[cle]) setErreurs((e) => ({ ...e, [cle]: undefined }));
+  }
+
+  function choisirDate(date: string) {
+    maj("date", date);
+    // L'adresse suit le choix, pour qu'un rechargement ne ramène pas l'ancienne date.
+    if (dateUrl) window.history.replaceState(null, "", `?${new URLSearchParams({ ...Object.fromEntries(params), date })}`);
   }
 
   function verifierChamp(cle: keyof DemandeGateau) {
@@ -191,6 +204,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
         <div className="mt-2 h-1 overflow-hidden rounded-full bg-sable" aria-hidden="true">
           <div className="h-full rounded-full bg-or transition-[width] duration-500" style={{ width: `${progression}%` }} />
         </div>
+        {d.date && etape < 4 && <p className="mt-3 text-sm text-taupe">Pour le {dateLongue(d.date)}</p>}
         <ol className="mt-4 hidden justify-between text-[11px] uppercase tracking-[0.14em] sm:flex">
           {ETAPES.map((nom, i) => (
             <li key={nom}>
@@ -370,16 +384,7 @@ export function FormulaireGateau({ envoiActif }: { envoiActif: boolean }) {
           {etape === 4 && (
             <>
               <Champ id="date" label="Date souhaitée" requis aide={MESSAGE_DELAI} erreur={erreurs.date}>
-                <input
-                  id="date"
-                  type="date"
-                  min={dateMin}
-                  className={classeChamp(erreurs.date)}
-                  value={d.date}
-                  onChange={(e) => maj("date", e.target.value)}
-                  onBlur={() => verifierChamp("date")}
-                  aria-invalid={!!erreurs.date}
-                />
+                <CalendrierDates id="date" valeur={d.date} onChange={choisirDate} bloquees={bloquees} erreur={erreurs.date} />
               </Champ>
               <Choix
                 legende="Occasion"
